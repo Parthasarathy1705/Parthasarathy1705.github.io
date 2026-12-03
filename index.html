@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parthasarathy P</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal and professional: an engineer you would want on your team, told warmly
+   IDEA an oscilloscope bench: a graticule screen where a clean sine is drawn, then the lab notebook of what he built
+   PICTURE the hero is the scope screen itself, deep prussian with a fine grid and a live sky-blue trace running under the portrait
+   COLOUR blue and white only: prussian #0b2545 bands, white paper, ink #10131a, strong blue #1662c4 for results, sky #9cc9f5 on dark
+   TYPE Literata for names and headings, Hanken Grotesk for reading and numbers
+   LAYOUT laptop: hero portrait right, name and story left, trace across the bottom; work as large cards in two columns; phone: one column, portrait under the name */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1118);--ink:light-dark(#10131a,#e8ecf3);--soft:light-dark(#555d6c,#a3acbb);--line:light-dark(#e1e5eb,#232b38);--card:light-dark(#ffffff,#121924);--tint:light-dark(#f3f6fa,#101722);--car:light-dark(#1662c4,#7fbfff);--pru:light-dark(#0b4f8a,#79b8f2);--deep:#0b2545;--deep2:#12355f;--sky:#9cc9f5}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--pru);text-underline-offset:3px}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4vw,48px);margin-bottom:12px}
+h3{font-size:22px;line-height:1.2}
+p{margin:0 0 14px}
+.intro{max-width:62ch;color:var(--soft);font-size:18px;margin-bottom:36px}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--deep) 94%,transparent);backdrop-filter:blur(10px);color:#fff}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding:12px max(5vw,16px)}
+nav .me{font-family:Literata,serif;font-weight:700;font-size:19px;color:#fff;text-decoration:none;margin-right:auto}
+nav a.l{color:#d6e4f5;text-decoration:none;font-size:15px;padding:8px 0}
+nav a.l:hover{color:#fff}
+/* hero */
+.hero{position:relative;background:radial-gradient(120% 90% at 80% 10%,var(--deep2),var(--deep) 60%);color:#fff;overflow:hidden;padding-bottom:0}
+.grat{position:absolute;inset:0;background-image:linear-gradient(rgba(156,201,245,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(156,201,245,.09) 1px,transparent 1px);background-size:56px 56px;pointer-events:none}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center;padding-bottom:clamp(30px,4vw,48px)}
+.status{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:#d6e4f5;border:1px solid rgba(156,201,245,.35);border-radius:999px;padding:7px 16px;margin-bottom:22px}
+.dot{width:9px;height:9px;border-radius:50%;background:#7fd0ff;box-shadow:0 0 0 4px rgba(127,208,255,.2)}
+.hero h1{font-size:clamp(44px,7vw,84px);color:#fff}
+.hero h1 span{display:block;font-size:clamp(18px,1.9vw,23px);font-family:"Hanken Grotesk",sans-serif;font-weight:500;letter-spacing:0;color:var(--sky);margin-top:14px;line-height:1.3}
+.hero .lede{font-size:clamp(18px,1.55vw,20px);color:#e6eef8;max-width:58ch;margin-top:22px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid currentColor;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.red{background:#1662c4;border-color:#1662c4;color:#fff}
+.btn.red:hover{background:#2a78dc;border-color:#2a78dc}
+.btn.ghost{color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.portrait{position:relative;justify-self:center;width:min(100%,380px)}
+.portrait .ph{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);outline:1px solid rgba(156,201,245,.35);outline-offset:10px}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.badge{position:absolute;left:-18px;bottom:28px;background:#fff;color:#10131a;border-radius:14px;padding:12px 16px;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);font-size:14px;line-height:1.3}
+.badge b{display:block;font-size:20px;color:#1662c4}
+.scope{position:relative;height:clamp(130px,14vw,170px);border-top:1px solid rgba(156,201,245,.22)}
+.scope svg{position:absolute;inset:0;width:100%;height:100%}
+.scope .lab{position:absolute;right:max(5vw,16px);top:10px;font-size:14px;line-height:1.35;color:#cfe0f3;text-align:right;background:rgba(11,37,69,.7);padding:4px 10px;border-radius:8px}
+.scope .lab b{color:#9fd4ff}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.stats div{padding:28px 20px 26px;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-family:Literata,serif;font-size:clamp(30px,3.6vw,46px);font-weight:600;color:var(--car);line-height:1;white-space:nowrap}
+.stats span{display:block;margin-top:8px;font-size:15px;color:var(--soft)}
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 50px -28px rgba(11,37,69,.45)}
+.card.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.art{position:relative;background:linear-gradient(160deg,var(--deep2),var(--deep));min-height:190px;color:var(--sky)}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.art .tag{position:absolute;left:16px;top:16px;background:rgba(255,255,255,.12);color:#fff;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;backdrop-filter:blur(4px)}
+.body{padding:24px 26px 26px;display:flex;flex-direction:column;gap:6px;flex:1}
+.meta{font-size:14px;color:var(--soft);font-weight:500}
+.card h3{margin:2px 0 6px}
+.card p{font-size:16px;margin:0}
+.nums{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+.nums span{background:var(--tint);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--soft);line-height:1.25}
+.nums b{display:block;font-size:20px;color:var(--car);font-weight:700;white-space:nowrap}
+.card ul{margin:8px 0 0;padding-left:18px;font-size:15.5px;color:var(--ink)}
+.card li{margin-bottom:5px}
+.links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:auto;padding-top:14px;font-weight:600;font-size:15px}
+.links a{text-decoration:none}
+.links a::after{content:" \2192"}
+/* research */
+.tint{background:var(--tint)}
+.res{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,64px)}
+.paper{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--car);border-radius:14px;padding:22px 24px;margin-bottom:16px}
+.paper .k{font-size:13px;font-weight:700;color:var(--car)}
+.paper h3{font-size:21px;margin:6px 0 8px}
+.paper p{font-size:16px;color:var(--soft);margin-bottom:8px}
+.paper a{font-weight:600;text-decoration:none}
+/* experience */
+.exp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.job{border:1px solid var(--line);border-radius:20px;padding:26px;background:var(--card)}
+.job .ic{width:52px;height:52px;border-radius:14px;background:var(--deep);display:grid;place-items:center;margin-bottom:16px}
+.job .ic svg{width:30px;height:30px}
+.job .d{font-size:14px;color:var(--soft);margin:4px 0 12px;font-weight:500}
+.job ul{margin:0;padding-left:18px;font-size:16px}
+.job li{margin-bottom:6px}
+/* honours */
+.hon{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.h{border-radius:20px;padding:24px 22px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.h .big{font-family:Literata,serif;font-size:34px;font-weight:600;color:var(--car);line-height:1}
+.h .y{font-size:14px;color:var(--soft);margin:10px 0 8px;font-weight:600}
+.h p{font-size:15.5px;margin:0}
+.h a{font-weight:600}
+.h.lead{background:var(--deep);color:#fff;border-color:var(--deep)}
+.h.lead .big{color:#9fd4ff}
+.h.lead .y{color:var(--sky)}
+.h.lead a{color:#fff}
+/* skills + more */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+.sk{margin-bottom:20px}
+.sk h3{font-family:"Hanken Grotesk",sans-serif;font-size:15px;font-weight:700;color:var(--pru);letter-spacing:0;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:15px}
+.chips.now span{border-color:var(--car);color:var(--car);font-weight:600}
+.more div{border-top:1px solid var(--line);padding:16px 0}
+.more h3{font-size:19px;margin-bottom:4px}
+.more .s{font-size:14px;color:var(--soft);font-weight:500;margin-bottom:6px}
+.more p{font-size:16px;margin:0}
+/* contact */
+.contact{background:radial-gradient(100% 120% at 10% 0%,var(--deep2),var(--deep) 65%);color:#fff;position:relative;overflow:hidden}
+.contact h2{color:#fff;font-size:clamp(36px,5vw,60px)}
+.contact .lede{color:#e6eef8;font-size:19px;max-width:56ch}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:14px;margin-top:34px}
+.cgrid a,.cgrid div{display:block;background:rgba(255,255,255,.07);border:1px solid rgba(156,201,245,.25);border-radius:16px;padding:16px 18px;color:#fff;text-decoration:none;font-size:15.5px;overflow-wrap:break-word}
+.cgrid a:hover{background:rgba(255,255,255,.13)}
+.cgrid span{display:block;font-size:13px;color:var(--sky);font-weight:600;margin-bottom:4px}
+footer{margin-top:44px;font-size:14px;color:#b8c9de}
+@media(max-width:980px){.hon{grid-template-columns:repeat(2,minmax(0,1fr))}.card.wide{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}.portrait{width:min(100%,300px);justify-self:start}.grid,.exp,.two,.res{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:600px){nav a.l{font-size:14px}.scope .lab{left:16px;right:auto;text-align:left;font-size:13px}.portrait{width:min(100%,260px)}.hon,.cgrid{grid-template-columns:minmax(0,1fr)}.badge{left:auto;right:-8px}.body{padding:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@keyframes run{to{stroke-dashoffset:-2}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="me" href="#top">Parthasarathy P</a>
+  <a class="l" href="#work">Work</a>
+  <a class="l" href="#research">Research</a>
+  <a class="l" href="#experience">Experience</a>
+  <a class="l" href="#recognition">Recognition</a>
+  <a class="l" href="#contact">Contact</a>
+</div></nav>
+
+<header class="hero band" id="top">
+  <div class="grat"></div>
+  <div class="wrap hgrid">
+    <div>
+      <div class="status"><i class="dot"></i>Open to internships and roles in power electronics and embedded control</div>
+      <h1>Parthasarathy P<span>EEE student at Amrita Vishwa Vidyapeetham, Coimbatore · power electronics and embedded control</span></h1>
+      <p class="lede">What pulls me to power electronics is the moment a messy, spiky current waveform turns into a clean sine. Most of what I build chases that moment: converters that draw cleaner power, controllers that learn, and small embedded devices that keep an eye on electrical systems. Right now I'm learning embedded system design and RTOS.</p>
+      <div class="btns">
+        <a class="btn red" href="mailto:parthasarathy1705@gmail.com"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7zm16 3-8 5-8-5v7h16z"/></svg>Email me</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/parthasarathy-p-7338b9341"><svg viewBox="0 0 24 24"><path d="M4 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM2.5 9h3v12h-3zM9 9h2.9v1.7c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.1 2.3 4.1 5.3V21h-3v-6c0-1.4 0-3.2-2-3.2s-2.4 1.5-2.4 3.1V21H9z"/></svg>LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/Parthasarathy1705"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <div class="ph"><img src="photo.jpg" alt="Portrait of Parthasarathy P" width="720" height="960"></div>
+      <div class="badge"><b>Q1 Elsevier</b>published co-author, 2026</div>
+    </div>
+  </div>
+  <div class="scope" id="scope"><svg aria-hidden="true"></svg><div class="lab">My matrix converter at 2 kW<br><b>0.58% THD</b>, PF 0.9996</div></div>
+</header>
+
+<section class="wrap" aria-label="Highlights">
+  <div class="stats">
+    <div><b>9.27</b><span>CGPA out of 10</span></div>
+    <div><b>Q1</b><span>Elsevier journal paper</span></div>
+    <div><b>1</b><span>patent filed, under review</span></div>
+    <div><b>Top 3</b><span>Schneider Go Green, global</span></div>
+  </div>
+</section>
+
+<section class="band" id="work"><div class="wrap">
+  <h2>Things I've built</h2>
+  <p class="intro">Some solo, some with teammates I'm grateful for. Each card says honestly which, and what was simulated versus built in hardware.</p>
+  <div class="grid" id="projects"></div>
+</div></section>
+
+<section class="band tint" id="research"><div class="wrap res">
+  <div>
+    <h2>Research and patent</h2>
+    <p class="intro" style="margin:0">Writing a paper taught me more about rigour than any exam. Every number had to hold up in front of reviewers.</p>
+  </div>
+  <div>
+    <div class="paper">
+      <div class="k">Journal article · published May 2026 · SJR Q1</div>
+      <h3>Deep Reinforcement Learning Based Dynamic Power Flow Controller for Grid-Connected EV</h3>
+      <p>Parvathy S., Mani N., <b style="color:var(--ink)">Parthasarathy P.</b> e-Prime (Elsevier), Vol. 17, 2026. My part: methodology, the MATLAB/Simulink software, and review and editing.</p>
+      <a href="https://doi.org/10.1016/j.eprime.2026.201196">Read the paper (DOI 10.1016/j.eprime.2026.201196) →</a>
+    </div>
+    <div class="paper">
+      <div class="k">Patent · filed, under review</div>
+      <h3>AI-Based Loom Monitoring System</h3>
+      <p>The idea behind our Top 100 place in the Nasscom Foundation and Cisco thingQbator programme (Cohort 9), backed by Rs 50,000 in funding.</p>
+    </div>
+    <div class="paper">
+      <div class="k">Manuscript · submitted</div>
+      <h3>Hyperspectral Image Classification of Stones</h3>
+      <p>A 3D CNN with spectral band selection, 80.78% accuracy, submitted to an Elsevier journal.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap">
+  <h2>Time on the shop floor</h2>
+  <p class="intro">Simulations are tidy. Real plants are loud, hot and full of people who know far more than I do. These trainings are where I learned to listen.</p>
+  <div class="exp">
+    <div class="job">
+      <div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="#9cc9f5" stroke-width="2"><path d="M4 28V14l6-4v6l6-4v6l6-4v14z"/><path d="M24 28V6h4v22"/><path d="M2 28h28"/></svg></div>
+      <h3>In-plant trainee, TANGEDCO</h3>
+      <div class="d">North Chennai Thermal Power Station · 15 Apr 2026 to 15 May 2026</div>
+      <ul>
+        <li>Trained across 4 divisions (EM-I, EM-II, C&amp;I, Metering and Protection) of a 630 MW (3 × 210 MW) plant.</li>
+        <li>Studied generator protection, CT/PT testing, and VCB, ACB and SF6 breakers in the 230 kV switchyard.</li>
+        <li>Walked through the boiler flame-failure protection and trip logic that prevents furnace explosions.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="#9cc9f5" stroke-width="2"><path d="M4 8h24M8 8l4 20M24 8l-4 20M10 18h12"/><path d="M16 2v6" stroke="#ffffff"/></svg></div>
+      <h3>Traction intern, Southern Railway</h3>
+      <div class="d">Traction Power Supply Department · 19 May 2026 to 3 Jun 2026</div>
+      <ul>
+        <li>Inspected 25 kV AC traction substations, transformer maintenance and IP-MPLS based SCADA remote monitoring.</li>
+        <li>Studied relay coordination and fault-isolation schemes that clear traction faults in under 1 second.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band tint" id="recognition"><div class="wrap">
+  <h2>Recognition</h2>
+  <p class="intro">None of these were solo wins. I'm thankful to every teammate and mentor behind them.</p>
+  <div class="hon">
+    <div class="h lead"><div class="big">Top 3</div><div class="y">Global · Oct 2026</div><p>Schneider Electric Go Green 2026 with <a href="https://github.com/Parthasarathy1705/rural-spark">Rural Spark</a>, a community solar mini-grid.</p></div>
+    <div class="h"><div class="big">Top 100</div><div class="y">Sep 2026</div><p>Nasscom Foundation and Cisco thingQbator Cohort 9, with Rs 50,000 funding and a patent filed.</p></div>
+    <div class="h"><div class="big">Winner</div><div class="y">Aug 2026</div><p>IEEE GRSS SPARK 3.0 Flood Rapid Mapping Challenge with <a href="https://github.com/HUNT-001/GeoReach">GeoReach</a>.</p></div>
+    <div class="h"><div class="big">Scholar</div><div class="y">2024</div><p>Bharti Airtel Foundation merit-based engineering scholarship.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>What I work with</h2>
+    <div id="skills" style="margin-top:22px"></div>
+  </div>
+  <div class="more">
+    <h2>Beyond the lab</h2>
+    <div style="margin-top:22px"><h3>Vice President, Gen-E</h3><div class="s">EEE Student Association · Jun 2026 to now</div><p>I've run 10+ hands-on workshops, from KiCad PCB design to 3D printing, and I enjoy helping juniors get hands-on with real hardware.</p></div>
+    <div><h3>Volunteer, NSS</h3><div class="s">National Service Scheme · Sep 2024 to now</div><p>Helped organise a drug-free awareness marathon that brought out 990 participants.</p></div>
+    <div><h3>Education</h3><div class="s">B.Tech EEE, Amrita Vishwa Vidyapeetham, Coimbatore · 2024 to 2028</div><p>CGPA 9.27. Class XII 90.67% and Class X 91% (State Board), Immanuel Matriculation HSS, Pattabiram.</p></div>
+    <div><h3>Certifications and languages</h3><div class="s">IIT Madras NPTEL, Internet of Things (May 2026) · Udemy, Embedded C (Aug 2025)</div><p>English (professional), Tamil (native), Malayalam (elementary).</p></div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="grat"></div><div class="wrap" style="position:relative">
+  <h2>Let's build something clean.</h2>
+  <p class="lede">If you work on converters, chargers, grids or the firmware that runs them, I would love to learn from you and pull my weight on your team.</p>
+  <div class="cgrid">
+    <a href="mailto:parthasarathy1705@gmail.com"><span>Email</span>parthasarathy1705@gmail.com</a>
+    <a href="https://www.linkedin.com/in/parthasarathy-p-7338b9341"><span>LinkedIn</span>parthasarathy-p-7338b9341</a>
+    <a href="https://github.com/Parthasarathy1705"><span>GitHub</span>Parthasarathy1705</a>
+    <div><span>Phone</span>+91 74180 11845</div>
+  </div>
+  <footer>Parthasarathy P · Coimbatore, Tamil Nadu · 2026</footer>
+</div></section>
+
+<script>
+{
+const P=[
+ {t:'Single-phase matrix converter for induction heating',w:'Sep 2026',k:'Solo · MATLAB/Simulink',tag:'Power electronics',a:'mc',wide:1,
+  d:'A direct AC to high-frequency converter for an induction coil, with no DC link and no bulky electrolytic capacitor.',
+  b:['Bidirectional IGBT switches drive the coil at 25 to 60 kHz straight from 50 Hz mains.','A dual-loop controller with PLL resonance tracking starts at 60 kHz, stays above the 27.7 kHz tank resonance and settles near 38 kHz.','Versus a conventional stove at 143% THD and 0.55 power factor. Simulated; hardware testing is next.'],
+  n:[['0.58%','mains THD'],['0.9996','power factor'],['2 kW','output']],l:[]},
+ {t:'Learning controller for grid-connected EV charging',w:'Oct 2025 to Apr 2026',k:'Team · published, Q1',tag:'Research',a:'rl',
+  d:'A TD3 reinforcement learning agent that controls a 30 kVA, 400 V three-phase inverter, so an EV can charge from the grid or give power back.',
+  b:['Tested in all four P-Q quadrants and under 0.8 pu sag, 1.2 pu swell and harmonic injection.','Grid-current THD stayed at 4.63% while charging and under 5% while discharging, within IEEE 519.'],
+  n:[['1%','active power error'],['1.02%','reactive error'],['vs 4%','PI controller']],l:[['Read the paper','https://doi.org/10.1016/j.eprime.2026.201196']]},
+ {t:'Rural Spark, a solar mini-grid for a Chenchu hamlet',w:'Oct 2026',k:'Team of 2 · Schneider Go Green, global top 3',tag:'Energy systems',a:'rs',
+  d:'A community-owned solar mini-grid for a Chenchu (PVTG) hamlet in Amrabad, Nagarkurnool, Telangana.',
+  b:['34 × 540 Wp of PV, a 15 kW three-phase grid-forming inverter and an LFP battery for 30 metered homes.','16-year hourly dispatch on PVGIS weather, a MATLAB/Simulink battery pack model and a 15-year cash-flow plan. All figures simulated.'],
+  n:[['18.36 kWp','solar'],['40.96 kWh','storage'],['30','homes']],l:[['Code and data','https://github.com/Parthasarathy1705/rural-spark'],['Results site','https://parthasarathy1705.github.io/rural-spark/']]},
+ {t:'GeoReach: who is cut off when Assam floods',w:'Aug 2026',k:'Team · IEEE GRSS SPARK 3.0 winner',tag:'Earth observation',a:'gr',
+  d:'Our team fused Sentinel-1 radar flood maps with the OpenStreetMap road network across Dhemaji, Lakhimpur and Majuli to find which villages lose road access to hospitals.',
+  b:['About 106,850 people had no hospital within 60 minutes in the 2026 high-flood scenario.','A plan of 8 relief hubs reaches about 99,150 stranded people, and the pipeline runs in about 27 seconds.'],
+  n:[['49 / 80','villages cut off'],['8','relief hubs'],['27 s','end to end']],l:[['Code','https://github.com/HUNT-001/GeoReach'],['Live dashboard','https://hunt-001.github.io/GeoReach/']]},
+ {t:'DC leakage current monitor for metro rail',w:'',k:'Solo · ESP32, INA219',tag:'Embedded',a:'dc',
+  d:'Leakage current in DC traction systems wastes energy and can be a safety risk, so I built a small, low-cost box to watch for it.',
+  b:['An ESP32 reads an INA219 current sensor and a DC voltage measurement circuit and shows the values live on an LCD.','It flags abnormal current levels as soon as they appear.'],n:[],l:[]},
+ {t:'Distributed energy meter',w:'Jan 2026',k:'Team · PIC16F877A, Embedded C (XC8)',tag:'Embedded',a:'em',
+  d:'A master and slave network of PIC16F877A microcontrollers talking over I2C, with a PZEM module measuring voltage, current, power, power factor and energy.',
+  b:['I worked on the hardware, the XC8 firmware for data acquisition and fault alarms, and the 16×2 LCD display.'],n:[],l:[]},
+ {t:'Hyperspectral image classification of stones',w:'Nov 2025',k:'Python · 3D CNN',tag:'Machine learning',a:'hs',
+  d:'A 3D convolutional neural network that tells stone samples apart from their spectral signatures, using spectral band selection. The manuscript is submitted to an Elsevier journal.',
+  b:[],n:[['80.78%','accuracy']],l:[]}
+];
+const R='#ffffff';
+const A={
+ mc:`<path d="M30 110c25-60 50-60 75 0s50 60 75 0" fill="none" stroke="currentColor" stroke-width="3"/><g fill="none" stroke="currentColor" stroke-width="2.5"><rect x="200" y="60" width="38" height="38" rx="4"/><rect x="200" y="122" width="38" height="38" rx="4"/><rect x="252" y="60" width="38" height="38" rx="4"/><rect x="252" y="122" width="38" height="38" rx="4"/><path d="M180 110h20M290 110h20"/></g><path d="M320 70c40 0 40 14 0 14s-40 14 0 14 40 14 0 14-40 14 0 14 40 14 0 14" fill="none" stroke="${R}" stroke-width="3.5"/>`,
+ rl:`<g fill="none" stroke="currentColor" stroke-width="2.5"><rect x="40" y="70" width="110" height="70" rx="10"/><rect x="250" y="70" width="110" height="70" rx="10"/><path d="M155 92h88m-10-8 10 8-10 8M245 118h-88m10-8-10 8 10 8"/></g><text x="95" y="112" text-anchor="middle" font-size="22" font-weight="700" fill="currentColor" font-family="sans-serif">TD3</text><text x="305" y="112" text-anchor="middle" font-size="22" font-weight="700" fill="currentColor" font-family="sans-serif">VSI</text><path d="M40 170c20-18 40-18 60 0s40 18 60 0 40-18 60 0 40 18 60 0 40-18 60 0" fill="none" stroke="${R}" stroke-width="3"/>`,
+ rs:`<circle cx="320" cy="56" r="26" fill="${R}"/><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M40 170l36-60h80l-36 60zM58 140h80M116 110l-20 60"/><path d="M200 170v-50l44-32 44 32v50zM230 170v-30h28v30"/><path d="M20 176h360"/></g>`,
+ gr:`<path d="M0 120c60-40 120 30 190 0s130-40 210 4v50c-70-40-130 26-210 0S60 140 0 172z" fill="currentColor" opacity=".22"/><g fill="currentColor"><circle cx="60" cy="60" r="8"/><circle cx="330" cy="60" r="8"/><circle cx="350" cy="190" r="8"/></g><g fill="${R}"><circle cx="160" cy="160" r="8"/><circle cx="230" cy="110" r="8"/><circle cx="90" cy="130" r="8"/></g><path d="M60 60l100 100M330 60l-100 50" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6"/>`,
+ dc:`<g fill="none" stroke="currentColor" stroke-width="3"><path d="M0 150h400M0 176h400"/><path d="M30 140v46M90 140v46M150 140v46M210 140v46M270 140v46M330 140v46M390 140v46" stroke-width="2.5"/><rect x="150" y="30" width="100" height="70" rx="8"/><path d="M200 100v44"/></g><path d="M166 76l16-22 16 18 16-26 18 30" fill="none" stroke="${R}" stroke-width="3"/>`,
+ em:`<g fill="none" stroke="currentColor" stroke-width="2.5"><rect x="155" y="24" width="90" height="50" rx="8"/><rect x="40" y="140" width="80" height="50" rx="8"/><rect x="160" y="140" width="80" height="50" rx="8"/><rect x="280" y="140" width="80" height="50" rx="8"/><path d="M200 74v34M80 108h240M80 108v32M200 108v32M320 108v32"/></g><text x="200" y="55" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor" font-family="sans-serif">master</text><circle cx="80" cy="165" r="6" fill="${R}"/><circle cx="200" cy="165" r="6" fill="${R}"/><circle cx="320" cy="165" r="6" fill="${R}"/>`,
+ hs:`<g fill="none" stroke="currentColor" stroke-width="2.5"><rect x="130" y="70" width="120" height="120" rx="4"/><rect x="152" y="50" width="120" height="120" rx="4" opacity=".7"/><rect x="174" y="30" width="120" height="120" rx="4" opacity=".45"/></g><rect x="130" y="70" width="120" height="120" rx="4" fill="${R}" opacity=".25"/>`
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('projects').innerHTML=P.map(p=>`<article class="card${p.wide?' wide':''}">
+ <div class="art"><span class="tag">${esc(p.tag)}</span><svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${A[p.a]}</svg></div>
+ <div class="body">
+  <div class="meta">${esc(p.w?p.w+' · ':'')}${esc(p.k)}</div>
+  <h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>
+  ${p.n.length?`<div class="nums">${p.n.map(x=>`<span><b>${esc(x[0])}</b>${esc(x[1])}</span>`).join('')}</div>`:''}
+  ${p.b.length?`<ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  ${p.l.length?`<div class="links">${p.l.map(x=>`<a href="${esc(x[1])}">${esc(x[0])}</a>`).join('')}</div>`:''}
+ </div></article>`).join('');
+
+const S=[['Simulation and design',['MATLAB/Simulink','RL Toolbox','LTspice','KiCad']],['Power electronics',['Matrix converters','VSI','PWM','PLL','LCL filters','THD, IEEE 519']],['Power systems',['Protection relays','Relay coordination','Switchgear','CT/PT testing','Energy metering']],['Embedded and hardware',['PIC16F877A','ESP32','Embedded C (XC8)','I2C','INA219, PZEM','Oscilloscope','Soldering']],['Software',['Python','3D CNN','MATLAB','LabVIEW','PLC, DCS, SCADA basics']],['Learning now',['Embedded system design','RTOS']]];
+document.getElementById('skills').innerHTML=S.map((g,i)=>`<div class="sk"><h3>${esc(g[0])}</h3><div class="chips${i===S.length-1?' now':''}">${g[1].map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
+
+const s=document.querySelector('#scope svg');
+const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const mid=H*0.7,amp=H*0.2,cyc=Math.max(3,Math.round(W/260)),N=800;
+ let sine='',ghost='';
+ for(let i=0;i<=N;i++){
+  const x=W*i/N,a=2*Math.PI*cyc*i/N,v=Math.sin(a);
+  sine+=(i?'L':'M')+x.toFixed(1)+' '+(mid-v*amp).toFixed(1);
+  const p=Math.sign(v)*Math.pow(Math.max(0,Math.abs(v)-0.86)/0.14,2);
+  ghost+=(i?'L':'M')+x.toFixed(1)+' '+(mid-p*amp*1.5).toFixed(1);
+ }
+ s.innerHTML=`<path d="${ghost}" fill="none" stroke="rgba(156,201,245,.35)" stroke-width="1.5"/>
+ <path d="${sine}" fill="none" stroke="#7fc8ff" stroke-width="8" opacity=".2"/>
+ <path d="${sine}" fill="none" stroke="#a8dbff" stroke-width="2.8" ${motion?'pathLength="2" stroke-dasharray="1 1" style="animation:run 9s linear infinite"':''}/>`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
