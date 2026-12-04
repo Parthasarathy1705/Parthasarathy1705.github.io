@@ -1,11 +1,11 @@
 <!--
   Parthasarathy P | Engineering Portfolio
-  Project animations are local GIFs stored in /assets so GitHub embeds them directly.
+  Images and project animations are stored in the repository root and embedded from GitHub's raw file URLs.
   The animations are explanatory illustrations, not recordings of software simulations.
 -->
 
 <p align="center">
-  <img src="assets/energy-banner.jpg" width="100%" alt="Power grid, solar panels, wind turbines and electric vehicle charging at dusk" />
+  <img src="https://raw.githubusercontent.com/Parthasarathy1705/Parthasarathy1705.github.io/main/energy-banner.jpg" width="100%" alt="Power grid, solar panels, wind turbines and electric vehicle charging at dusk" />
 </p>
 
 <h1 align="center">Parthasarathy P</h1>
@@ -41,6 +41,10 @@
 ---
 
 ## About me
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Parthasarathy1705/Parthasarathy1705.github.io/main/photo.jpeg" width="170" alt="Portrait of Parthasarathy P" />
+</p>
 
 I’m **Parthasarathy P**, an Electrical and Electronics Engineering undergraduate at **Amrita Vishwa Vidyapeetham, Coimbatore**. I’m interested in building practical engineering solutions by bringing together power electronics, embedded technologies, control systems, renewable energy, and applied machine learning.
 
@@ -82,7 +86,7 @@ The animations below are **original explanatory illustrations** created for this
   <tr>
     <td width="50%" valign="top">
       <h3>01 · Single-Phase Matrix Converter</h3>
-      <img src="assets/project-matrix-converter.gif" width="100%" alt="Animated diagram showing AC mains feeding a matrix converter and induction coil" />
+      <img src="https://raw.githubusercontent.com/Parthasarathy1705/Parthasarathy1705.github.io/main/project-matrix-converter.gif" width="100%" alt="Animated diagram showing AC mains feeding a matrix converter and induction coil" />
       <p><b>Power Electronics · MATLAB/Simulink · Individual project</b></p>
       A direct AC-to-high-frequency converter for induction heating, designed without an intermediate DC link.
       <ul>
@@ -95,7 +99,7 @@ The animations below are **original explanatory illustrations** created for this
     </td>
     <td width="50%" valign="top">
       <h3>02 · Learning-Based EV Charging Controller</h3>
-      <img src="assets/project-ev-controller.gif" width="100%" alt="Animated diagram showing bidirectional power flow between a grid, TD3 controller and electric vehicle" />
+      <img src="https://raw.githubusercontent.com/Parthasarathy1705/Parthasarathy1705.github.io/main/project-ev-controller.gif" width="100%" alt="Animated diagram showing bidirectional power flow between a grid, TD3 controller and electric vehicle" />
       <p><b>Power Systems · Reinforcement Learning · Research</b></p>
       A TD3 reinforcement-learning controller for bidirectional power flow in a grid-connected EV charging system.
       <ul>
@@ -109,7 +113,7 @@ The animations below are **original explanatory illustrations** created for this
   <tr>
     <td width="50%" valign="top">
       <h3>03 · Rural Spark — Community Solar Mini-Grid</h3>
-      <img src="assets/project-rural-spark.gif" width="100%" alt="Animated solar mini-grid energy flow from PV panels to inverter, battery and homes" />
+      <img src="https://raw.githubusercontent.com/Parthasarathy1705/Parthasarathy1705.github.io/main/project-rural-spark.gif" width="100%" alt="Animated solar mini-grid energy flow from PV panels to inverter, battery and homes" />
       <p><b>Renewable Energy · Energy Systems · Team project</b></p>
       A community-oriented solar mini-grid concept for a Chenchu hamlet in Amrabad, Telangana.
       <ul>
@@ -123,7 +127,7 @@ The animations below are **original explanatory illustrations** created for this
     </td>
     <td width="50%" valign="top">
       <h3>04 · GeoReach — Flood Accessibility Analysis</h3>
-      <img src="assets/project-georeach.gif" width="100%" alt="Animated conceptual map showing flood disruption, disconnected villages and relief access routes" />
+      <img src="https://raw.githubusercontent.com/Parthasarathy1705/Parthasarathy1705.github.io/main/project-georeach.gif" width="100%" alt="Animated conceptual map showing flood disruption, disconnected villages and relief access routes" />
       <p><b>Geospatial Intelligence · Earth Observation · Team project</b></p>
       A flood-accessibility analysis solution combining Sentinel-1 imagery with OpenStreetMap road-network data to identify communities disconnected from hospitals.
       <ul>
@@ -252,14 +256,13 @@ This repository contains the source code for my personal portfolio: **[parthasar
 
 ```text
 Parthasarathy1705.github.io/
-├── assets/
-│   ├── energy-banner.jpg
-│   ├── project-matrix-converter.gif
-│   ├── project-ev-controller.gif
-│   ├── project-rural-spark.gif
-│   └── project-georeach.gif
+├── energy-banner.jpg
 ├── index.html
-├── photo.jpg
+├── photo.jpeg
+├── project-ev-controller.gif
+├── project-georeach.gif
+├── project-matrix-converter.gif
+├── project-rural-spark.gif
 └── README.md
 ```
 
