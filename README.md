@@ -1,279 +1,380 @@
-# ⚡ Parthasarathy P — Engineering Portfolio
+\<!-- ================= HERO HEADER ================= -->
 
-<div align="center">
+\<div align="center">
 
-### Engineering ideas into real-world impact.
+\<img src="[https://capsule-render.vercel.app/api?type=waving&color=0:071426,50:0B2545,100:1662C4&height=220&section=header&text=Parthasarathy%20P&fontSize=52&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=POWER%20ELECTRONICS%20%7C%20EMBEDDED%20SYSTEMS%20%7C%20INTELLIGENT%20ENERGY&descAlignY=60&descSize=15](https://capsule-render.vercel.app/api?type=waving\&color=0:071426,50:0B2545,100:1662C4\&height=220\&section=header\&text=Parthasarathy%20P\&fontSize=52\&fontColor=ffffff\&animation=fadeIn\&fontAlignY=36\&desc=POWER%20ELECTRONICS%20%7C%20EMBEDDED%20SYSTEMS%20%7C%20INTELLIGENT%20ENERGY\&descAlignY=60\&descSize=15)" width="100%" alt="Parthasarathy P — Engineering Portfolio"/>
 
-**Power Electronics | Embedded Systems | Intelligent Energy Systems**
+# Engineering ideas into real-world impact.
 
-[![Portfolio](https://img.shields.io/badge/🌐_Live_Portfolio-Visit_Website-0b4f8a?style=for-the-badge)](https://parthasarathy1705.github.io/)
-[![GitHub](https://img.shields.io/badge/GitHub-Parthasarathy1705-181717?style=for-the-badge&logo=github)](https://github.com/Parthasarathy1705)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/parthasarathy-p-7338b9341/)
+**Electrical & Electronics Engineering Undergraduate | Researcher | Engineering Enthusiast**
 
-**A personal portfolio documenting my engineering journey, technical projects, research, industry experience, and achievements.**
+\<br/>
 
-</div>
+\<a href="[https://parthasarathy1705.github.io/](https://parthasarathy1705.github.io/)">
+\<img src="[https://img.shields.io/badge/EXPLORE%20PORTFOLIO-0B4F8A?style=for-the-badge&logo=googlechrome&logoColor=white](https://img.shields.io/badge/EXPLORE%20PORTFOLIO-0B4F8A?style=for-the-badge\&logo=googlechrome\&logoColor=white)" alt="Portfolio"/>
+\</a>
+\<a href="[https://github.com/Parthasarathy1705](https://github.com/Parthasarathy1705)">
+\<img src="[https://img.shields.io/badge/GITHUB-161B22?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GITHUB-161B22?style=for-the-badge\&logo=github\&logoColor=white)" alt="GitHub"/>
+\</a>
+\<a href="[https://www.linkedin.com/in/parthasarathy-p-7338b9341/](https://www.linkedin.com/in/parthasarathy-p-7338b9341/)">
+\<img src="[https://img.shields.io/badge/LINKEDIN-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white](https://img.shields.io/badge/LINKEDIN-0A66C2?style=for-the-badge\&logo=linkedin\&logoColor=white)" alt="LinkedIn"/>
+\</a>
+\<a href="mailto\:parthasarathy1705\@gmail.com">
+\<img src="[https://img.shields.io/badge/EMAIL-D14836?style=for-the-badge&logo=gmail&logoColor=white](https://img.shields.io/badge/EMAIL-D14836?style=for-the-badge\&logo=gmail\&logoColor=white)" alt="Email"/>
+\</a>
 
----
+\<br/>\<br/>
 
-## 👨‍💻 About Me
 
-I'm **Parthasarathy P**, an Electrical and Electronics Engineering undergraduate at **Amrita Vishwa Vidyapeetham, Coimbatore**, passionate about building intelligent and efficient engineering systems.
 
-My primary interests lie in:
+\
 
-- ⚡ Power Electronics and Power Converters
-- 🔌 Embedded Systems and Microcontroller Programming
-- 🤖 Reinforcement Learning and Intelligent Control
-- 🌱 Renewable Energy and Smart Grid Technologies
-- 📡 Power System Protection and Monitoring
-- 🧠 Machine Learning and Applied Research
 
-I enjoy working at the intersection of electrical engineering, software, and intelligent automation — turning theoretical concepts into practical engineering solutions.
-
-Currently exploring **Embedded System Design, RTOS, and advanced control systems**.
-
----
-
-## 🌐 About This Portfolio
-
-This repository contains the source code for my personal portfolio website.
-
-🔗 **Live Website:** [parthasarathy1705.github.io](https://parthasarathy1705.github.io/)
-
-The website is designed around a simple idea:
-
-> Good engineering is not just about building something that works. It is about understanding why it works, measuring how well it performs, and making it better.
-
-It showcases my technical journey through engineering projects, published research, practical experience, and achievements.
-
-### ✨ What's Inside?
-
-| Section | Description |
-|---|---|
-| 🏠 Introduction | Engineering profile, interests, and professional overview |
-| 🛠️ Projects | Technical projects across power electronics, embedded systems, and AI |
-| 📚 Research | Published research, manuscripts, and patent work |
-| 🏭 Experience | Industrial training at TANGEDCO and Southern Railway |
-| 🏆 Recognition | Competitions, awards, scholarships, and achievements |
-| ⚙️ Technical Skills | Tools, technologies, and engineering competencies |
-| 🤝 Beyond the Lab | Leadership, volunteering, and extracurricular contributions |
-| 📬 Contact | Professional networking and collaboration opportunities |
+\</div>
 
 ---
 
-## 🚀 Featured Engineering Work
+## 01 / Engineering Profile
 
-A few highlights from the projects and research featured on my portfolio.
+Hello! I'm **Parthasarathy P**, an Electrical and Electronics Engineering undergraduate at **Amrita Vishwa Vidyapeetham, Coimbatore**.
 
-### 1. Single-Phase Matrix Converter for Induction Heating
+I am passionate about engineering intelligent, efficient, and sustainable systems by combining electrical engineering, embedded technologies, control systems, and machine learning.
 
-**Domain:** Power Electronics | MATLAB/Simulink
+My interests extend beyond theoretical concepts. I enjoy designing systems, developing control algorithms, conducting simulations, working with hardware, and investigating how engineering solutions perform in real-world environments.
 
-A direct AC-to-high-frequency converter designed for induction heating applications without an intermediate DC link.
+**My engineering philosophy:** Understand the problem. Engineer the solution. Validate the performance. Make an impact.
 
-**Key simulation results:**
-- 2 kW output power
-- 0.58% mains-side Total Harmonic Distortion (THD)
-- 0.9996 power factor
-- Dual-loop control with PLL-based resonance tracking
+### Professional Snapshot
 
-### 2. Learning-Based Controller for Grid-Connected EV Charging
-
-**Domain:** Reinforcement Learning | Power Systems
-
-A Twin Delayed Deep Deterministic Policy Gradient (TD3) reinforcement learning controller for bidirectional grid-connected electric vehicle charging.
-
-**Research outcome:** Published Q1 journal paper in Elsevier's *e-Prime*.
-
-[Read the Research Paper](https://doi.org/10.1016/j.eprime.2026.201196)
-
-### 3. Rural Spark — Community Solar Mini-Grid
-
-**Domain:** Renewable Energy | Energy Systems Design
-
-A community-oriented solar mini-grid solution designed for a Chenchu hamlet in Telangana.
-
-- 18.36 kWp solar PV capacity
-- 40.96 kWh battery storage
-- 30 household connections
-- Energy dispatch and financial feasibility modelling
-
-🏆 **Top 3 Globally — Schneider Electric Go Green 2026**
-
-[Explore the Project](https://github.com/Parthasarathy1705/rural-spark)
-
-### 4. GeoReach — Flood Accessibility Analysis
-
-**Domain:** Geospatial Intelligence | Earth Observation
-
-A team project combining Sentinel-1 satellite imagery and road-network analysis to identify communities disconnected from hospitals during floods.
-
-🏆 **Winner — IEEE GRSS SPARK 3.0 Flood Rapid Mapping Challenge**
-
-[Explore GeoReach](https://github.com/HUNT-001/GeoReach)
-
-### 5. Embedded Systems Projects
-
-Other engineering implementations include:
-
-- DC Leakage Current Monitoring System using ESP32 and INA219.
-- Distributed Energy Meter using PIC16F877A and Embedded C.
-- AI-Based Loom Monitoring System.
-- Hyperspectral Image Classification using a 3D CNN.
+| Attribute        | Details                                               |
+| ---------------- | ----------------------------------------------------- |
+| Education        | B.Tech – Electrical & Electronics Engineering         |
+| Institution      | Amrita Vishwa Vidyapeetham, Coimbatore                |
+| CGPA             | **9.27 / 10**                                         |
+| Research         | Q1 Elsevier journal publication                       |
+| Innovation       | AI-Based Loom Monitoring – Patent filed, under review |
+| Recognition      | Top 3 Globally – Schneider Electric Go Green 2026     |
+| Current Learning | Embedded System Design & RTOS                         |
+| Opportunities    | Internships and engineering collaborations            |
 
 ---
 
-## 🧰 Technology Stack
+## 02 / Areas of Interest
 
-The portfolio website is intentionally lightweight, built using browser-native technologies without a frontend framework.
+\<div align="center">
 
-| Technology | Purpose |
-|---|---|
-| HTML5 | Page structure and semantic content |
-| CSS3 | Responsive layouts, styling, animations, and theming |
-| JavaScript | Dynamic project cards and skills rendering |
-| SVG | Engineering-inspired visual illustrations |
-| Google Fonts | Typography |
-| GitHub Pages | Website hosting and deployment |
+|         ⚡ Power Electronics         |         🔌 Embedded Systems        |
+| :---------------------------------: | :--------------------------------: |
+| Converters, PWM, PLL, power quality | Microcontrollers, Embedded C, RTOS |
 
-### Website Features
+|           🤖 Intelligent Control           |       🌱 Energy Systems       |
+| :----------------------------------------: | :---------------------------: |
+| Reinforcement Learning, control algorithms | Renewable energy, smart grids |
 
-- Responsive layouts for desktop, tablet, and mobile.
-- System-aware light and dark color schemes.
-- Engineering-inspired visual identity.
-- Interactive navigation and animated waveform illustration.
-- Dynamically generated project and skill cards.
+|          📡 Power Systems          |           🧠 Applied AI           |
+| :--------------------------------: | :-------------------------------: |
+| Protection, switchgear, monitoring | Machine learning, computer vision |
+
+\</div>
+
+---
+
+## 03 / Featured Engineering Projects
+
+A selection of engineering implementations, research-driven projects, and collaborative solutions.
+
+### ⚡ Single-Phase Matrix Converter for Induction Heating
+
+**Power Electronics | MATLAB/Simulink | Individual Project**
+
+Designed a direct AC-to-high-frequency matrix converter for induction heating applications, eliminating the conventional intermediate DC link.
+
+| Performance Metric  | Simulation Result |
+| ------------------- | ----------------: |
+| Output Power        |          **2 kW** |
+| Mains-Side THD      |         **0.58%** |
+| Power Factor        |        **0.9996** |
+| Operating Frequency |         25–60 kHz |
+
+- Implemented bidirectional IGBT switching.
+- Developed a dual-loop control strategy with PLL-based resonance tracking.
+- Evaluated power quality and converter performance through simulation.
+
+*Note: These are simulation results; hardware validation is the next stage.*
+
+### 🤖 Reinforcement Learning-Based Controller for Grid-Connected EV Charging
+
+**Power Systems | Reinforcement Learning | Research Project**
+
+Developed a TD3-based reinforcement learning controller for bidirectional power flow in grid-connected electric vehicle charging systems.
+
+- Investigated active and reactive power control.
+- Evaluated inverter performance under voltage disturbances and harmonic conditions.
+- Compared intelligent control performance against conventional PI control.
+
+\<details>
+\<summary>\<b>Research publication details\</b>\</summary>
+
+**Deep Reinforcement Learning Based Dynamic Power Flow Controller for Grid-Connected EV**
+
+Published in *e-Prime – Advances in Electrical Engineering, Electronics and Energy*, Elsevier, Volume 17, 2026.
+
+**Journal:** Q1
+
+**DOI:** [10.1016/j.eprime.2026.201196](https://doi.org/10.1016/j.eprime.2026.201196)
+
+\</details>
+
+### 🌞 Rural Spark – Community Solar Mini-Grid
+
+**Renewable Energy | Energy Systems | Team Project**
+
+Designed a community-oriented solar mini-grid solution for a Chenchu hamlet in Amrabad, Telangana.
+
+| Component             | Proposed Design |
+| --------------------- | --------------: |
+| Solar PV Capacity     |       18.36 kWp |
+| Battery Storage       |       40.96 kWh |
+| Household Connections |              30 |
+| PV Modules            |     34 × 540 Wp |
+
+- Designed a three-phase grid-forming inverter-based microgrid.
+- Evaluated energy dispatch using long-term solar resource data.
+- Developed battery modelling and financial feasibility analysis.
+
+**Achievement: Top 3 Globally – Schneider Electric Go Green 2026.**
+
+[Explore Repository →](https://github.com/Parthasarathy1705/rural-spark)
+
+### 🛰️ GeoReach – Flood Accessibility Analysis
+
+**Geospatial Intelligence | Satellite Remote Sensing | Team Project**
+
+Developed a flood-accessibility analysis solution combining Sentinel-1 satellite imagery with OpenStreetMap road-network data.
+
+- Identified villages disconnected from hospitals during flood scenarios.
+- Analysed accessibility across Dhemaji, Lakhimpur, and Majuli.
+- Evaluated strategic relief-hub locations for emergency response.
+
+**Achievement: Winner – IEEE GRSS SPARK 3.0 Flood Rapid Mapping Challenge.**
+
+[Explore Project →](https://github.com/HUNT-001/GeoReach)
+
+### 🔧 Other Engineering Implementations
+
+| Project                            | Technologies                |
+| ---------------------------------- | --------------------------- |
+| DC Leakage Current Monitoring      | ESP32, INA219, LCD          |
+| Distributed Energy Meter           | PIC16F877A, Embedded C, I2C |
+| AI-Based Loom Monitoring           | AI, Embedded Monitoring     |
+| Hyperspectral Stone Classification | Python, 3D CNN              |
+
+---
+
+## 04 / Research & Innovation
+
+I am interested in applying computational intelligence and electrical engineering principles to practical challenges.
+
+**Published Research**
+
+Deep Reinforcement Learning Based Dynamic Power Flow Controller for Grid-Connected EV.
+
+- Co-author in an Elsevier Q1 journal publication.
+- Contributions to methodology, MATLAB/Simulink software, review, and editing.
+
+**Patent Innovation**
+
+AI-Based Loom Monitoring System.
+
+- Developed as part of an innovation initiative.
+- Selected among the Top 100 in the Nasscom Foundation and Cisco thingQbator Cohort 9 programme.
+- Received ₹50,000 in programme funding.
+- Patent filed and currently under review.
+
+**Ongoing Research**
+
+Hyperspectral Image Classification of Stones.
+
+- 3D convolutional neural network.
+- Spectral band selection.
+- Reported classification accuracy: **80.78%**.
+- Manuscript submitted to an Elsevier journal.
+
+---
+
+## 05 / Industrial Experience
+
+**TANGEDCO – North Chennai Thermal Power Station**
+
+*In-Plant Trainee | April – May 2026*
+
+- Exposure to a 630 MW thermal power station.
+- Training across electrical maintenance, instrumentation, metering, and protection divisions.
+- Studied generator protection, CT/PT testing, switchgear, and 230 kV switchyard systems.
+
+**Southern Railway – Traction Power Supply Department**
+
+*Trainee | May – June 2026*
+
+- Exposure to 25 kV AC railway traction systems.
+- Studied traction substations and transformer maintenance.
+- Explored SCADA-based monitoring, protection coordination, and fault isolation.
+
+---
+
+## 06 / Achievements & Recognition
+
+| Recognition                            | Achievement                |
+| -------------------------------------- | -------------------------- |
+| Schneider Electric Go Green 2026       | 🥉 Top 3 Globally          |
+| Nasscom Foundation & Cisco thingQbator | 🚀 Top 100 – Cohort 9      |
+| IEEE GRSS SPARK 3.0                    | 🏆 Challenge Winner        |
+| Elsevier e-Prime                       | 📖 Q1 Journal Publication  |
+| AI-Based Loom Monitoring               | 💡 Patent Filed            |
+| Bharti Airtel Foundation               | 🎓 Merit-Based Scholarship |
+
+---
+
+## 07 / Technical Skills
+
+**Programming & Development**
+
+
+
+
+
+\
+
+
+**Engineering & Simulation**
+
+
+
+\
+
+
+**Embedded Platforms**
+
+
+\
+
+
+**Specialised Domains**
+
+`Power Electronics` · `PWM` · `PLL` · `THD Analysis` · `Reinforcement Learning` · `3D CNN` · `Power System Protection` · `Energy Management` · `SCADA`
+
+---
+
+## 08 / Leadership & Community
+
+**Vice President – Gen-E, EEE Student Association**
+
+- Organised 10+ hands-on technical workshops.
+- Encouraged peer learning in PCB design, KiCad, and 3D printing.
+- Supported technical engagement and practical engineering education.
+
+**Volunteer – National Service Scheme (NSS)**
+
+- Participated in community service and awareness initiatives.
+- Contributed to organising a drug-free awareness marathon with 990 participants.
+
+---
+
+## 09 / About This Repository
+
+This repository hosts my personal engineering portfolio website.
+
+**Live Website:** [parthasarathy1705.github.io](https://parthasarathy1705.github.io/)
+
+### Technology Stack
+
+| Technology   | Implementation                        |
+| ------------ | ------------------------------------- |
+| HTML5        | Semantic website structure            |
+| CSS3         | Responsive design, themes, animations |
+| JavaScript   | Dynamic project and skills rendering  |
+| SVG          | Custom engineering illustrations      |
+| Google Fonts | Typography                            |
+| GitHub Pages | Hosting and deployment                |
+
+### Website Highlights
+
+- Responsive desktop and mobile layouts.
+- Light and dark theme support.
+- Interactive navigation.
+- Engineering-inspired waveform animation.
+- Dynamically rendered project and skill sections.
 - Reduced-motion accessibility support.
-- Lightweight static architecture with no build dependencies.
+- No frontend framework or build dependencies.
 
----
-
-## 📂 Repository Structure
+### Repository Structure
 
 ```text
 Parthasarathy1705.github.io/
 │
-├── index.html      # Main portfolio website
-├── photo.jpg       # Profile photograph
-└── README.md       # Project documentation
+├── index.html
+├── photo.jpg
+└── README.md
 ```
-
-The portfolio's HTML, CSS, and JavaScript are maintained in a single `index.html` file for straightforward development and deployment.
 
 ---
 
-## 💻 Run Locally
+## 10 / Run the Portfolio Locally
 
-Want to explore or modify the portfolio?
-
-### 1. Clone the repository
+Clone the repository:
 
 ```bash
 git clone https://github.com/Parthasarathy1705/Parthasarathy1705.github.io.git
 ```
 
-### 2. Navigate to the project directory
+Navigate into the project:
 
 ```bash
 cd Parthasarathy1705.github.io
 ```
 
-### 3. Start a local server
-
-Using Python:
+Start a local development server:
 
 ```bash
 python -m http.server 8000
 ```
 
-### 4. Open in your browser
+Visit:
 
 ```text
 http://localhost:8000
 ```
 
-No framework installation, package manager, or build process is required.
+No additional dependencies or build tools are required.
 
 ---
 
-## ⚙️ Customization
+## 11 / Let's Connect
 
-The website is easy to maintain and extend.
+I am open to internship opportunities, research collaborations, technical discussions, and engineering challenges in power electronics, embedded systems, and intelligent energy technologies.
 
-| What to change | Where to edit |
-|---|---|
-| Personal introduction | Hero section in `index.html` |
-| Project details | JavaScript `P` array |
-| Technical skills | JavaScript `S` array |
-| Profile photograph | Replace `photo.jpg` |
-| Colours and themes | CSS variables inside `:root` |
-| Navigation and sections | HTML structure |
-| Animations and interactions | JavaScript and CSS |
+\<div align="center">
 
----
+### Let's engineer something meaningful.
 
-## 🌍 Deployment
+\<a href="mailto\:parthasarathy1705\@gmail.com"> \<img src="[https://img.shields.io/badge/Email-Contact_Me-D14836?style=for-the-badge&logo=gmail&logoColor=white](https://img.shields.io/badge/Email-Contact_Me-D14836?style=for-the-badge\&logo=gmail\&logoColor=white)"/> \</a> \<a href="[https://www.linkedin.com/in/parthasarathy-p-7338b9341/](https://www.linkedin.com/in/parthasarathy-p-7338b9341/)"> \<img src="[https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge\&logo=linkedin\&logoColor=white)"/> \</a> \<a href="[https://github.com/Parthasarathy1705](https://github.com/Parthasarathy1705)"> \<img src="[https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge\&logo=github\&logoColor=white)"/> \</a>
 
-This portfolio is hosted using **GitHub Pages**.
+\<br/>\<br/>
 
-To publish changes:
+**Parthasarathy P**
 
-1. Commit your updated files.
-2. Push the changes to the `main` branch.
-3. Ensure GitHub Pages is configured to deploy from `main` and the repository root.
-4. Visit the live website after deployment.
+*Electrical & Electronics Engineering · Amrita Vishwa Vidyapeetham*
 
-**Live Portfolio:** [https://parthasarathy1705.github.io/](https://parthasarathy1705.github.io/)
+*Designed with curiosity. Built with purpose. Driven by innovation.*
+
+© 2026 Parthasarathy P
+
+\</div>
 
 ---
 
-## 🏆 Selected Achievements
+\<div align="center">
 
-- 🥉 Top 3 Globally — Schneider Electric Go Green 2026.
-- 🚀 Top 100 — Nasscom Foundation and Cisco thingQbator, Cohort 9.
-- 🏅 Winner — IEEE GRSS SPARK 3.0 Flood Rapid Mapping Challenge.
-- 🎓 Bharti Airtel Foundation Merit-Based Engineering Scholarship.
-- 📖 Co-author of a published Q1 Elsevier journal paper.
-- 💡 AI-Based Loom Monitoring System — Patent filed, under review.
-- 📊 Academic CGPA: **9.27 / 10**.
+**Thanks for visiting my engineering portfolio!**
 
----
-
-## 🎯 Current Focus
-
-I'm continuously developing my capabilities in:
-
-- Embedded System Design
-- Real-Time Operating Systems (RTOS)
-- Advanced Power Electronics
-- Intelligent Energy Management
-- Microcontroller-Based Control Systems
-
-My goal is to develop engineering solutions that are efficient, reliable, and meaningful in real-world applications.
-
----
-
-## 🤝 Let's Connect
-
-I'm open to internship opportunities, technical collaborations, research discussions, and engineering challenges in power electronics and embedded systems.
-
-<div align="center">
-
-### Let's build something clean.
-
-📧 **Email:** [parthasarathy1705@gmail.com](mailto:parthasarathy1705@gmail.com)
-
-💼 **LinkedIn:** [Parthasarathy P](https://www.linkedin.com/in/parthasarathy-p-7338b9341/)
-
-💻 **GitHub:** [@Parthasarathy1705](https://github.com/Parthasarathy1705)
-
-🌐 **Portfolio:** [Visit Website](https://parthasarathy1705.github.io/)
-
----
-
-*Designed with engineering curiosity, built with purpose.*
-
-**© 2026 Parthasarathy P. All Rights Reserved.**
-
-</div>
+\</div>
