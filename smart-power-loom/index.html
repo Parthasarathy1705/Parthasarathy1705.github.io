@@ -4,82 +4,237 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Smart Power Loom · Team Bluegrid</title>
-<meta name="description" content="A low-cost retrofit that makes an ordinary power loom self-monitoring: live machine data, length-verified piece counting, predictive maintenance and camera-based fabric defect detection.">
+<meta name="description" content="Retrofit IoT and computer vision that makes an ordinary power loom self-monitoring: live machine telemetry, length-verified piece counting, loom-to-collection tracking, predictive maintenance and camera-based fabric defect detection.">
+<meta property="og:title" content="Smart Power Loom · Team Bluegrid">
+<meta property="og:description" content="IoT + computer vision retrofit for power looms. thingQbator Cohort 9.">
+<meta property="og:image" content="assets/rig_top2.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0e1726;--muted:#56607a;--line:#e3e7ef;--bg:#f6f7fa;--card:#fff;--blue:#0b63e5;--navy:#0a2a7a;--sky:#6cb8f5;--green:#17915a;--amber:#c47a06;--red:#c62f2f}
+:root{
+  --bg:#060a13;--bg2:#0a101d;--panel:#0e1627;--panel2:#121c31;--line:#1d2a44;--line2:#2a3a5c;
+  --tx:#e7edf8;--mu:#8e9bb8;--dim:#5d6a87;
+  --blue:#2f7bff;--cyan:#38d0ff;--saf:#ffae1a;--green:#2fd47f;--amber:#ffb020;--red:#ff4d5e;
+  --h:"Space Grotesk",system-ui,sans-serif;--b:"IBM Plex Sans",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
-a{color:var(--blue)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16.5px/1.65 var(--b);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(47,123,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(47,123,255,.05) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 80%)}
 img{max-width:100%;display:block}
-.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
-header.top{position:sticky;top:0;z-index:10;background:rgba(246,247,250,.92);backdrop-filter:saturate(1.4) blur(6px);border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;align-items:center;gap:18px;height:64px}
-header.top img{height:40px;width:auto;mix-blend-mode:multiply}
-header.top nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto}
-header.top nav a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:600;padding:7px 11px;border-radius:8px;white-space:nowrap}
-header.top nav a:hover{background:#e8effc;color:var(--blue)}
-.hero{padding:64px 0 40px}
-.hero .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:42px;align-items:center}
-.eyebrow{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
-h1{font-size:46px;line-height:1.1;margin:10px 0 16px;letter-spacing:-.01em}
-.lead{font-size:19px;color:var(--muted);margin:0 0 26px}
+a{color:var(--cyan)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--m)}
+h1,h2,h3{font-family:var(--h);letter-spacing:-.015em;margin:0}
+
+/* nav */
+.top{position:sticky;top:0;z-index:50;background:rgba(6,10,19,.78);backdrop-filter:blur(12px) saturate(1.4);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;height:64px;gap:20px}
+.top .logo{height:30px;width:auto}
+.top nav{margin-left:auto;display:flex;gap:2px}
+.top nav a{color:var(--mu);text-decoration:none;font:500 14px var(--b);padding:7px 11px;border-radius:8px;transition:.2s}
+.top nav a:hover,.top nav a.on{color:var(--tx);background:var(--panel2)}
+.live{display:inline-flex;align-items:center;gap:7px;font:600 12px var(--m);color:var(--green);border:1px solid rgba(47,212,127,.35);padding:4px 10px;border-radius:99px;white-space:nowrap}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+
+/* hero */
+.hero{padding:72px 0 40px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:720px;height:720px;right:-200px;top:-260px;background:radial-gradient(circle,rgba(47,123,255,.22),transparent 65%);pointer-events:none}
+.hero .grid{display:grid;grid-template-columns:1fr 1.05fr;gap:52px;align-items:center;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:8px;font:600 12.5px var(--m);letter-spacing:.04em;color:var(--saf);background:rgba(255,174,26,.08);border:1px solid rgba(255,174,26,.3);padding:6px 12px;border-radius:99px}
+h1{font-size:clamp(40px,5.6vw,68px);line-height:1.02;margin:20px 0 18px;font-weight:700}
+h1 .g{background:linear-gradient(90deg,var(--blue),var(--cyan) 55%,var(--saf));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;color:var(--mu);margin:0 0 28px;max-width:560px}
+.lead b{color:var(--tx);font-weight:600}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none;font-size:16px}
-.btn.primary{background:var(--blue);color:#fff}
-.btn.primary:hover{background:var(--navy)}
-.btn.ghost{border:1.5px solid var(--line);color:var(--ink);background:#fff}
-.hero figure{margin:0;border-radius:16px;overflow:hidden;box-shadow:0 20px 50px -24px rgba(10,42,122,.45)}
-.lights{display:flex;gap:16px;margin-top:22px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
-.lights span{display:inline-flex;align-items:center;gap:7px}
-.dot{width:12px;height:12px;border-radius:50%}
-section{padding:58px 0;border-top:1px solid var(--line)}
-section.alt{background:#fff}
-h2{font-size:32px;line-height:1.2;margin:0 0 10px;letter-spacing:-.01em}
-.sub{color:var(--muted);max-width:720px;margin:0 0 30px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-.stat b{display:block;font-size:30px;color:var(--navy);line-height:1.15}
-.stat span{color:var(--muted);font-size:15px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
-.card h3{margin:0 0 6px;font-size:18px}
-.card p{margin:0;color:var(--muted);font-size:15.5px}
-.card .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
-.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
-.flow .card{position:relative;padding-top:46px}
-.flow .card::before{counter-increment:s;content:counter(s);position:absolute;top:16px;left:22px;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.gallery figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.gallery figcaption{font-size:14px;color:var(--muted);padding:9px 12px}
-.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.shots figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#0f1418}
-.shots figcaption{background:#fff;font-size:14.5px;color:var(--muted);padding:10px 14px}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
-.split figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-table{width:100%;border-collapse:collapse;font-size:15.5px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:#f0f4fb;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
-ol.steps{padding-left:22px;margin:0}
-ol.steps li{margin:6px 0}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:14.5px;font-weight:600}
-.road{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.note{font-size:14px;color:var(--muted);margin-top:14px}
-footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
-footer .wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-footer img{height:28px;mix-blend-mode:multiply}
-@media (max-width:900px){
-  .hero .grid,.split{grid-template-columns:1fr}
-  h1{font-size:36px}
-  .stats,.flow,.road{grid-template-columns:repeat(2,1fr)}
-  .cards,.gallery{grid-template-columns:repeat(2,1fr)}
-  .shots{grid-template-columns:1fr}
-  header.top nav{display:none}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:10px;font:600 15px var(--b);text-decoration:none;transition:.2s}
+.btn.p{background:var(--blue);color:#fff;box-shadow:0 10px 30px -10px var(--blue)}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 14px 34px -10px var(--blue)}
+.btn.s{border:1px solid var(--line2);color:var(--tx);background:var(--panel)}
+.btn.s:hover{border-color:var(--cyan)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.tags span{font:500 12.5px var(--m);color:var(--mu);border:1px solid var(--line);background:var(--bg2);padding:5px 10px;border-radius:6px}
+
+.hud{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 40px 80px -30px rgba(47,123,255,.45)}
+.hud img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:saturate(1.05) contrast(1.03)}
+.hud::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,10,19,0) 55%,rgba(6,10,19,.75));z-index:1}
+.hud .scan{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);box-shadow:0 0 18px var(--cyan);z-index:2;animation:scan 4.5s ease-in-out infinite;opacity:.8}
+@keyframes scan{0%{top:8%}50%{top:88%}100%{top:8%}}
+.hud .c{position:absolute;width:22px;height:22px;border:2px solid var(--cyan);z-index:2}
+.hud .c1{top:12px;left:12px;border-right:0;border-bottom:0}.hud .c2{top:12px;right:12px;border-left:0;border-bottom:0}
+.hud .c3{bottom:12px;left:12px;border-right:0;border-top:0}.hud .c4{bottom:12px;right:12px;border-left:0;border-top:0}
+.pin{position:absolute;z-index:3;font:600 11.5px var(--m);color:#fff;background:rgba(6,10,19,.82);border:1px solid var(--line2);padding:4px 8px 4px 20px;border-radius:6px;white-space:nowrap;transform:translate(-10px,-50%)}
+.pin::before{content:"";position:absolute;left:7px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px rgba(56,208,255,.25)}
+.hud .cap{position:absolute;left:18px;bottom:16px;z-index:3;font:500 12px var(--m);color:var(--mu)}
+.hud .cap b{color:var(--green)}
+
+/* terminal */
+.term{margin-top:40px;border:1px solid var(--line2);border-radius:14px;background:#050810;overflow:hidden;position:relative;z-index:1}
+.term .bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--bg2);font:500 12px var(--m);color:var(--dim)}
+.term .bar i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.term .bar .t{margin-left:10px}
+.term .bar .r{margin-left:auto;color:var(--mu)}
+.term pre{margin:0;padding:14px 18px;font:13px/1.7 var(--m);color:#b9c6e2;height:172px;overflow:hidden;white-space:pre-wrap;word-break:break-all}
+.term .k{color:var(--cyan)}.term .n{color:var(--saf)}.term .tp{color:var(--green)}.term .cm{color:var(--dim)}
+
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);border-radius:14px;background:var(--bg2);margin-top:22px;overflow:hidden}
+.kpi{padding:18px 18px;border-right:1px solid var(--line)}
+.kpi:last-child{border-right:0}
+.kpi b{display:block;font:700 28px/1.1 var(--h);color:var(--tx)}
+.kpi b small{font-size:15px;color:var(--mu);font-weight:500;margin-left:2px}
+.kpi span{font:500 12.5px var(--m);color:var(--mu)}
+
+/* sections */
+section{padding:92px 0;position:relative}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:38px;flex-wrap:wrap}
+.idx{font:600 12.5px var(--m);color:var(--cyan);letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:12px}
+.idx::before{content:"// "}
+h2{font-size:clamp(30px,3.6vw,44px);line-height:1.1;font-weight:700;max-width:720px}
+.sub{color:var(--mu);max-width:520px;margin:0;font-size:16.5px}
+.panel{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:14px;padding:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.feat{transition:.25s;position:relative;overflow:hidden}
+.feat:hover{border-color:var(--line2);transform:translateY(-3px)}
+.feat .ic{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:rgba(47,123,255,.12);border:1px solid rgba(47,123,255,.35);margin-bottom:16px}
+.feat .ic svg{width:21px;height:21px;stroke:var(--cyan);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.feat h3{font-size:19px;margin-bottom:8px}
+.feat p{margin:0;color:var(--mu);font-size:15px}
+.feat .lbl{position:absolute;top:22px;right:22px;font:600 11px var(--m);color:var(--dim)}
+
+.big{font:700 40px/1 var(--h);background:linear-gradient(90deg,var(--tx),var(--mu));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{display:block;margin-top:10px;color:var(--mu);font-size:14.5px}
+.pain{border-left:3px solid var(--red)}
+.pain h3{font-size:18px;margin-bottom:6px}.pain p{margin:0;color:var(--mu);font-size:15px}
+
+/* architecture */
+.arch{padding:10px;border-radius:16px;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 40%,rgba(47,123,255,.08),transparent 70%),var(--bg2)}
+.arch svg{width:100%;height:auto;display:block}
+.flow{stroke-dasharray:6 7;animation:dash 1.1s linear infinite}
+.flow.rev{animation-direction:reverse}
+@keyframes dash{to{stroke-dashoffset:-26}}
+.topics{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 11.5px var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+td code{font:500 13px var(--m);color:var(--cyan)}
+tr:last-child td{border-bottom:0}
+.tbl{padding:6px 4px;overflow-x:auto;min-width:0}
+.topics>*,.hw>*{min-width:0}
+.st{display:flex;gap:14px;align-items:flex-start;padding:14px 4px;border-bottom:1px solid var(--line)}
+.st:last-child{border-bottom:0}
+.led{flex:none;width:14px;height:14px;border-radius:50%;margin-top:5px}
+.led.g{background:var(--green);box-shadow:0 0 14px var(--green)}
+.led.a{background:var(--amber);box-shadow:0 0 14px var(--amber)}
+.led.r{background:var(--red);box-shadow:0 0 14px var(--red);animation:pulse 1s infinite}
+.st b{display:block;font-family:var(--h);font-size:16px}
+.st span{color:var(--mu);font-size:14.5px}
+
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:0;counter-reset:p;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg2)}
+.pipe div{padding:22px 18px;border-right:1px solid var(--line);position:relative}
+.pipe div:last-child{border-right:0}
+.pipe div::before{counter-increment:p;content:"0" counter(p);font:600 12px var(--m);color:var(--saf);display:block;margin-bottom:12px}
+.pipe div::after{content:"";position:absolute;right:-6px;top:26px;width:10px;height:10px;border-top:1px solid var(--line2);border-right:1px solid var(--line2);transform:rotate(45deg);background:var(--bg2);z-index:1}
+.pipe div:last-child::after{display:none}
+.pipe h3{font-size:16px;margin-bottom:6px}
+.pipe p{margin:0;font-size:13.5px;color:var(--mu)}
+
+.gal{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:18px}
+.shot{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);cursor:zoom-in;transition:.25s}
+.shot:hover{border-color:var(--cyan);transform:translateY(-3px)}
+.shot img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.shot figcaption{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;font-size:13.5px;color:var(--mu)}
+.shot figcaption b{color:var(--tx);font-weight:600}
+.shot figcaption .mono{font-size:11.5px;color:var(--dim)}
+.gal .w3{grid-column:span 3}.gal .w2{grid-column:span 2}
+.classes{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.classes span{font:600 12.5px var(--m);padding:6px 12px;border-radius:6px;border:1px solid rgba(255,77,94,.4);color:#ff8a95;background:rgba(255,77,94,.07)}
+
+/* dashboard tabs */
+.browser{border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:var(--bg2);box-shadow:0 40px 80px -40px rgba(56,208,255,.35)}
+.browser .bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.browser .bar i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.browser .url{margin-left:12px;flex:1;max-width:340px;font:500 12px var(--m);color:var(--mu);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 10px}
+.tabs{display:flex;gap:4px;padding:10px 12px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{all:unset;cursor:pointer;font:600 13.5px var(--b);color:var(--mu);padding:9px 16px;border-radius:8px 8px 0 0;border:1px solid transparent;border-bottom:0;white-space:nowrap}
+.tabs button.on{color:var(--tx);background:var(--panel2);border-color:var(--line)}
+.tabs button:focus-visible{outline:2px solid var(--cyan)}
+.view img{width:100%;display:none}
+.view img.on{display:block;animation:fade .35s}
+@keyframes fade{from{opacity:0}}
+.vcap{padding:12px 16px;font-size:14px;color:var(--mu);border-top:1px solid var(--line)}
+
+/* hardware */
+.hw{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+.hw .pics{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+.hw .pics .shot img{aspect-ratio:auto;height:100%}
+.hw .pics .tall{grid-row:span 2}
+.hw .pics .tall img{aspect-ratio:3/4;object-fit:cover}
+.hw .pics .wide{grid-column:span 2}
+.hw .pics .wide img{aspect-ratio:2.4/1;object-fit:cover}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.stack span{font:500 13px var(--m);padding:6px 11px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);color:var(--tx)}
+
+/* engineering log */
+.fix{display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.fix .tagk{grid-column:1/-1;font:600 11.5px var(--m);color:var(--saf);letter-spacing:.06em;text-transform:uppercase}
+.fix h3{grid-column:1/-1;font-size:18px;margin-bottom:6px}
+.fix .k{font:600 12px var(--m);padding-top:2px}
+.fix .k.b{color:var(--red)}.fix .k.a{color:var(--green)}
+.fix p{margin:0;color:var(--mu);font-size:14.5px}
+
+/* timeline */
+.tl{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:linear-gradient(90deg,var(--blue),var(--cyan),var(--saf))}
+.tl div{position:relative;padding-top:34px}
+.tl div::before{content:"";position:absolute;top:2px;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--cyan)}
+.tl div:last-child::before{border-color:var(--green);background:var(--green);box-shadow:0 0 14px var(--green)}
+.tl b{display:block;font:600 15px var(--h);margin-bottom:4px}
+.tl span{font-size:13.5px;color:var(--mu);display:block}
+
+.road .feat{border-top:2px solid var(--blue)}
+.sdg{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.sdg span{font:600 13px var(--m);padding:8px 14px;border-radius:8px;background:var(--panel);border:1px solid var(--line)}
+.sdg span b{color:var(--saf);margin-right:6px}
+
+footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--mu);font-size:14px}
+footer .wrap{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+footer img{height:24px;width:auto}
+footer .r{margin-left:auto;font-family:var(--m);font-size:12.5px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(3,5,10,.92);display:none;align-items:center;justify-content:center;padding:30px;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-height:88vh;border-radius:10px;border:1px solid var(--line2)}
+.lb p{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:var(--mu);font:500 13px var(--m);margin:0}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+@media (max-width:1000px){
+  .hero .grid,.hw,.topics{grid-template-columns:minmax(0,1fr)}
+  .kpis{grid-template-columns:repeat(3,1fr)}.kpi:nth-child(3){border-right:0}.kpi:nth-child(-n+3){border-bottom:1px solid var(--line)}
+  .grid4{grid-template-columns:repeat(2,1fr)}
+  .pipe{grid-template-columns:repeat(3,1fr)}.pipe div:nth-child(3){border-right:0}.pipe div:nth-child(-n+3){border-bottom:1px solid var(--line)}.pipe div::after{display:none}
+  .tl{grid-template-columns:1fr;gap:18px}.tl::before{left:7px;right:auto;width:2px;height:auto;top:0;bottom:0;background:linear-gradient(180deg,var(--blue),var(--saf))}
+  .tl div{padding:0 0 0 34px}.tl div::before{top:3px}
+  .top nav{display:none}.top .live{margin-left:auto}
 }
-@media (max-width:560px){
-  .stats,.flow,.road,.cards,.gallery{grid-template-columns:1fr}
-  h2{font-size:26px}
+@media (max-width:700px){
+  .grid3,.grid2{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}.road.grid4{grid-template-columns:1fr}.big{font-size:30px}
+  .topics table{min-width:540px}
+  .kpis{grid-template-columns:repeat(2,1fr)}.kpi{border-right:0!important;border-bottom:1px solid var(--line)}.kpi:nth-child(odd){border-right:1px solid var(--line)!important}
+  .gal{grid-template-columns:1fr}.gal .w3,.gal .w2{grid-column:auto}
+  .pipe{grid-template-columns:1fr 1fr}.pipe div{border-right:0!important;border-bottom:1px solid var(--line)}
+  section{padding:68px 0}.pin{display:none}
 }
 </style>
 </head>
@@ -87,168 +242,395 @@ footer img{height:28px;mix-blend-mode:multiply}
 
 <header class="top">
   <div class="wrap">
-    <img src="assets/logo.jpg" alt="Blue Grid">
-    <nav>
-      <a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#how">How it works</a><a href="#defects">Defect detection</a><a href="#dashboard">Dashboard</a><a href="#hardware">Hardware</a>
+    <img class="logo" src="assets/logo_dark.png" alt="Blue Grid">
+    <nav id="nav">
+      <a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#architecture">Architecture</a><a href="#vision">Vision AI</a><a href="#dashboard">Dashboard</a><a href="#hardware">Hardware</a><a href="#log">Build log</a>
     </nav>
+    <span class="live"><i></i>PROTOTYPE WORKING</span>
   </div>
 </header>
 
 <main>
+<!-- HERO -->
 <div class="hero">
-  <div class="wrap grid">
-    <div>
-      <div class="eyebrow">Team Bluegrid · thingQbator Cohort 9</div>
-      <h1>Smart Power Loom</h1>
-      <p class="lead">A low-cost retrofit that turns an ordinary power loom into a self-monitoring machine. It counts every saree by verified length, tracks it to the collection point, warns before a breakdown and catches fabric defects with a camera, all on the shed's own Wi-Fi.</p>
-      <div class="btns">
-        <a class="btn primary" href="#how">See how it works</a>
-        <a class="btn ghost" href="#defects">See the results</a>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <span class="chip">◆ thingQbator Cohort 9 · Team Bluegrid</span>
+        <h1>Smart <span class="g">Power Loom</span></h1>
+        <p class="lead">A plug-on IoT and computer-vision retrofit that makes an ordinary power loom <b>self-monitoring</b>. Every saree is counted by verified length, tracked to the collection point and inspected by camera. Breakdowns are flagged before they happen.</p>
+        <div class="btns">
+          <a class="btn p" href="#architecture">Explore the system →</a>
+          <a class="btn s" href="#vision">See defect detection</a>
+        </div>
+        <div class="tags"><span>ESP32 × 2</span><span>Raspberry Pi 4</span><span>MQTT</span><span>OpenCV</span><span>SQLite</span><span>7 sensor channels</span></div>
       </div>
-      <div class="lights">
-        <span><i class="dot" style="background:var(--green)"></i>Normal</span>
-        <span><i class="dot" style="background:var(--amber)"></i>Machine warning</span>
-        <span><i class="dot" style="background:var(--red)"></i>Defect or missing piece</span>
+      <div class="hud">
+        <img src="assets/rig_top2.jpg" alt="Top view of the working bench prototype: saree loop on two PVC rollers, two ESP32 sensor nodes with green status lights, Raspberry Pi hub with camera">
+        <div class="scan"></div>
+        <i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i>
+        <span class="pin" style="left:57%;top:11%">ESP32 sensor nodes</span>
+        <span class="pin" style="left:30%;top:50%">Saree loop on PVC rollers</span>
+        <span class="pin" style="left:58%;top:84%">Pi 4 hub + camera</span>
+        <div class="cap">BENCH RIG · 600 × 600 mm · status <b>● GREEN</b></div>
       </div>
     </div>
-    <figure><img src="assets/rig_top.jpg" alt="Top view of the bench prototype: saree loop on two rollers, Raspberry Pi hub with camera, two sensor nodes with green status lights"></figure>
+
+    <div class="term" aria-label="Sample telemetry stream">
+      <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="t">loompi@raspberrypi: ~/loom</span><span class="r">sample payload format · 1 Hz</span></div>
+      <pre id="term"><span class="cm">$ mosquitto_sub -h 10.42.0.1 -t 'loom/05/#' -t 'shed/collect/#' -v</span>
+</pre>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><b>1<small>Hz</small></b><span>live telemetry</span></div>
+      <div class="kpi"><b>7</b><span>sensor channels</span></div>
+      <div class="kpi"><b>5</b><span>defect classes</span></div>
+      <div class="kpi"><b>16<small>cm</small></b><span>photo spacing</span></div>
+      <div class="kpi"><b>2</b><span>checkpoints tracked</span></div>
+      <div class="kpi"><b>0</b><span>internet needed</span></div>
+    </div>
   </div>
 </div>
 
-<section id="problem" class="alt">
+<!-- PROBLEM -->
+<section id="problem">
   <div class="wrap">
-    <h2>The problem</h2>
-    <p class="sub">India's power loom sector is huge, but most looms run with no monitoring at all. Owners learn about breakdowns, bad cloth and missing pieces only after the loss.</p>
-    <div class="stats">
-      <div class="stat"><b>24.86 lakh</b><span>power looms in India</span></div>
-      <div class="stat"><b>3.85 lakh</b><span>power loom units</span></div>
-      <div class="stat"><b>44 lakh</b><span>workers depend on them</span></div>
-      <div class="stat"><b>US$ 8.86 bn</b><span>textile exports, FY25</span></div>
+    <div class="sh rv">
+      <div><span class="idx">01 · Problem</span><h2>India's power looms run blind.</h2></div>
+      <p class="sub">The sector is huge, but most looms have no monitoring at all. Owners find out about breakdowns, bad cloth and missing pieces only after the loss.</p>
     </div>
-    <div class="cards" style="margin-top:16px">
-      <div class="card"><span class="tag">Breakdowns</span><h3>Found too late</h3><p>Worn parts and overloaded motors fail without warning, stopping production for hours.</p></div>
-      <div class="card"><span class="tag">Quality</span><h3>Defects slip through</h3><p>Stains, holes and broken threads are found by eye, often after the saree has left the loom.</p></div>
-      <div class="card"><span class="tag">Tracking</span><h3>Pieces go missing</h3><p>No record links what the loom produced to what reached the collection point.</p></div>
+    <div class="grid4 rv">
+      <div class="panel stat"><div class="big">24.86L</div><span>power looms in India</span></div>
+      <div class="panel stat"><div class="big">3.85L</div><span>power loom units</span></div>
+      <div class="panel stat"><div class="big">44L</div><span>workers depend on them</span></div>
+      <div class="panel stat"><div class="big">$8.86B</div><span>textile exports, FY25</span></div>
+    </div>
+    <div class="grid3 rv" style="margin-top:16px">
+      <div class="panel pain"><h3>Breakdowns found too late</h3><p>Worn parts and overloaded motors fail without warning and stop production for hours.</p></div>
+      <div class="panel pain"><h3>Defects slip through</h3><p>Stains, holes and broken threads are spotted by eye, often after the saree has left the loom.</p></div>
+      <div class="panel pain"><h3>Pieces go missing</h3><p>Nothing links what the loom produced to what actually reached the collection point.</p></div>
     </div>
   </div>
 </section>
 
+<!-- SOLUTION -->
 <section id="solution">
   <div class="wrap">
-    <h2>What Smart Power Loom does</h2>
-    <p class="sub">Two small sensor nodes and a Raspberry Pi hub fit onto an existing loom. No internet connection is needed.</p>
-    <div class="cards">
-      <div class="card"><span class="tag">Live</span><h3>Machine data every second</h3><p>Speed, metres woven, motor current, motor temperature, vibration and sound.</p></div>
-      <div class="card"><span class="tag">Count</span><h3>Length-verified pieces</h3><p>A piece counts only if the cloth woven since the last one matches the set length, so false triggers are rejected.</p></div>
-      <div class="card"><span class="tag">Track</span><h3>Loom to collection point</h3><p>Every piece must reach the collection table in time, or the lights turn red and the buzzers sound.</p></div>
-      <div class="card"><span class="tag">Predict</span><h3>Warning before breakdown</h3><p>Learns each loom's normal vibration and current, and turns amber when they drift.</p></div>
-      <div class="card"><span class="tag">Inspect</span><h3>Camera defect detection</h3><p>Photographs the cloth every 16 cm and finds stains, holes, broken ends, missing picks and thick places.</p></div>
-      <div class="card"><span class="tag">Explain</span><h3>Defect linked to its cause</h3><p>Looks at the machine data at the moment the faulty cloth was woven and suggests why it happened.</p></div>
+    <div class="sh rv">
+      <div><span class="idx">02 · Solution</span><h2>Six capabilities, one low-cost retrofit.</h2></div>
+      <p class="sub">Two sensor nodes and a Raspberry Pi hub fit onto an existing loom. The system runs on its own Wi-Fi, with no cloud and no internet.</p>
+    </div>
+    <div class="grid3 rv">
+      <div class="panel feat"><span class="lbl">F1</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h3>Live machine telemetry</h3><p>Speed, metres woven, motor current, temperature, vibration and sound, every second.</p></div>
+      <div class="panel feat"><span class="lbl">F2</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h6"/><path d="M16 15l2 2 4-4"/></svg></div><h3>Length-verified counting</h3><p>A piece counts only if the cloth woven since the last one matches the set length. False triggers are rejected.</p></div>
+      <div class="panel feat"><span class="lbl">F3</span><div class="ic"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.5 12h9"/><path d="M13 9l3 3-3 3"/></svg></div><h3>Loom → collection tracking</h3><p>Each piece must reach the collection table in time. If it doesn't, both stations turn red and beep.</p></div>
+      <div class="panel feat"><span class="lbl">F4</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></div><h3>Predictive maintenance</h3><p>Learns each loom's normal vibration and current, and turns amber when they drift.</p></div>
+      <div class="panel feat"><span class="lbl">F5</span><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg></div><h3>Camera defect detection</h3><p>Photographs the moving cloth every 16 cm and finds stains, holes, broken ends, missing picks and thick places.</p></div>
+      <div class="panel feat"><span class="lbl">F6</span><div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/><path d="M11 8v3l2 1.5"/></svg></div><h3>Root-cause hints</h3><p>Looks back at the machine data from the moment the faulty cloth was woven and suggests a likely cause.</p></div>
     </div>
   </div>
 </section>
 
-<section id="how" class="alt">
+<!-- ARCHITECTURE -->
+<section id="architecture">
   <div class="wrap">
-    <h2>How it works</h2>
-    <p class="sub">Sensors on the loom, a checkpoint at the collection table, and a hub that ties it all together over MQTT.</p>
-    <div class="flow">
-      <div class="card"><h3>Sense</h3><p>Node A on the loom (ESP32) reads a slot sensor for speed and length, an IR sensor at the exit, current, temperature, vibration and sound.</p></div>
-      <div class="card"><h3>Connect</h3><p>Both nodes join the Pi's own Wi-Fi and send small MQTT messages every second. Node B sees each piece arrive at the collection table.</p></div>
-      <div class="card"><h3>Decide</h3><p>The Pi stores everything in SQLite, checks the rules, and sends light and buzzer commands back to the nodes.</p></div>
-      <div class="card"><h3>Show</h3><p>A dashboard on the display, or on any phone on the shed Wi-Fi, shows live data, health, defects and the shift report.</p></div>
+    <div class="sh rv">
+      <div><span class="idx">03 · Architecture</span><h2>Edge nodes → MQTT → local hub.</h2></div>
+      <p class="sub">Everything runs on the shed's own network. The hub hosts the Wi-Fi hotspot, the MQTT broker, the database, the vision engine and the dashboard.</p>
     </div>
-    <div style="margin-top:28px">
-      <table>
-        <thead><tr><th>Status light</th><th>Meaning</th><th>Triggered by</th></tr></thead>
-        <tbody>
-          <tr><td><i class="dot" style="background:var(--green);display:inline-block"></i> Green</td><td>Running normally</td><td>All readings within the loom's learned normal</td></tr>
-          <tr><td><i class="dot" style="background:var(--amber);display:inline-block"></i> Amber</td><td>Machine warning</td><td>Vibration or motor current stays well above the loom's learned normal</td></tr>
-          <tr><td><i class="dot" style="background:var(--red);display:inline-block"></i> Red + beep</td><td>Act now</td><td>Fabric defect found by the camera, or a piece did not reach the collection point in time</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
+    <div class="arch rv">
+      <svg viewBox="0 0 1120 490" role="img" aria-label="System architecture: Node A on the loom and Node B at the collection point send MQTT messages over Wi-Fi to the Raspberry Pi hub, which runs the broker, the hub service, SQLite, the vision engine and the dashboard. Commands for lights and buzzers flow back.">
+        <defs>
+          <linearGradient id="gb" x1="0" x2="1"><stop offset="0" stop-color="#2f7bff"/><stop offset="1" stop-color="#38d0ff"/></linearGradient>
+          <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#38d0ff"/></marker>
+          <marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffae1a"/></marker>
+        </defs>
+        <g font-family="JetBrains Mono,monospace" font-size="12.5" fill="#8e9bb8">
+          <!-- Node A -->
+          <rect x="20" y="30" width="270" height="250" rx="12" fill="#0e1627" stroke="#2a3a5c"/>
+          <text x="40" y="62" fill="#e7edf8" font-family="Space Grotesk,sans-serif" font-size="19" font-weight="700">Node A · on the loom</text>
+          <text x="40" y="84" fill="#38d0ff">ESP32 · firmware F1</text>
+          <g>
+            <text x="40" y="116">▸ FC-33 slot sensor</text><text x="196" y="116" fill="#5d6a87">speed, length</text>
+            <text x="40" y="138">▸ IR sensor</text><text x="196" y="138" fill="#5d6a87">piece exit</text>
+            <text x="40" y="160">▸ ACS712 + ADS1115</text><text x="196" y="160" fill="#5d6a87">motor current</text>
+            <text x="40" y="182">▸ DS18B20</text><text x="196" y="182" fill="#5d6a87">temperature</text>
+            <text x="40" y="204">▸ MPU6050</text><text x="196" y="204" fill="#5d6a87">vibration</text>
+            <text x="40" y="226">▸ INMP441 (I²S)</text><text x="196" y="226" fill="#5d6a87">sound</text>
+            <text x="40" y="256" fill="#ffae1a">◂ WS2812B lights + buzzer</text>
+          </g>
+          <!-- Node B -->
+          <rect x="20" y="310" width="270" height="140" rx="12" fill="#0e1627" stroke="#2a3a5c"/>
+          <text x="40" y="342" fill="#e7edf8" font-family="Space Grotesk,sans-serif" font-size="19" font-weight="700">Node B · collection</text>
+          <text x="40" y="364" fill="#38d0ff">ESP32 · firmware F2</text>
+          <text x="40" y="396">▸ IR sensor</text><text x="196" y="396" fill="#5d6a87">piece arrival</text>
+          <text x="40" y="426" fill="#ffae1a">◂ WS2812B lights + buzzer</text>
 
-<section id="defects">
-  <div class="wrap">
-    <h2>Fabric defect detection</h2>
-    <p class="sub">Real photos from our bench rig. The camera checks the moving saree and boxes anything that breaks the normal weave. It runs in real time on the Raspberry Pi and needs no training data to start.</p>
-    <div class="gallery">
-      <figure><img src="assets/det_hole.jpg" alt="Camera photo of the saree with a dark patch boxed as a hole"><figcaption>Hole found in the saree</figcaption></figure>
-      <figure><img src="assets/det_stains.jpg" alt="Camera photo of the saree with round marks boxed as stains"><figcaption>Stains found and located</figcaption></figure>
-      <figure><img src="assets/det_thread.jpg" alt="Camera photo of the saree with a dark thread across it boxed as a missing pick"><figcaption>Thread fault across the weave</figcaption></figure>
-    </div>
-    <div class="cards" style="margin-top:22px">
-      <div class="card"><span class="tag">Find</span><h3>Spots the fault</h3><p>Stains, holes, broken ends, missing picks and thick places, while the cloth keeps moving.</p></div>
-      <div class="card"><span class="tag">Locate</span><h3>Knows where it is</h3><p>Every defect is saved with its exact metre position on the saree and a photo.</p></div>
-      <div class="card"><span class="tag">Explain</span><h3>Suggests the cause</h3><p>Checks what the loom was doing when that cloth was woven, for example a worn picker or belt slip.</p></div>
-    </div>
-  </div>
-</section>
+          <!-- links -->
+          <path class="flow" d="M290 140 H470" stroke="#38d0ff" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+          <path class="flow rev" d="M470 180 H290" stroke="#ffae1a" stroke-width="2" fill="none" marker-end="url(#ar2)"/>
+          <path class="flow" d="M290 370 H360 V250 H470" stroke="#38d0ff" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+          <path class="flow rev" d="M470 290 H385 V400 H290" stroke="#ffae1a" stroke-width="2" fill="none" marker-end="url(#ar2)"/>
+          <text x="318" y="130" fill="#38d0ff">state · event</text>
+          <text x="340" y="200" fill="#ffae1a">cmd</text>
+          <rect x="20" y="474" width="14" height="2" fill="#38d0ff"/><text x="42" y="479" font-size="11">telemetry</text>
+          <rect x="130" y="474" width="14" height="2" fill="#ffae1a"/><text x="152" y="479" font-size="11">commands</text>
+          <text x="330" y="232" font-size="11" fill="#5d6a87">Wi-Fi LOOM05-NET</text>
 
-<section id="dashboard" class="alt">
-  <div class="wrap">
-    <h2>The dashboard</h2>
-    <p class="sub">Served by the Pi and opened on the shed display or any phone on the loom Wi-Fi.</p>
-    <div class="shots">
-      <figure><img src="assets/dash_overview.jpg" alt="Dashboard overview with status, counts, cloth woven and a strip of defect positions"><figcaption>Overview: status, pieces, cloth woven, defects by position, alerts</figcaption></figure>
-      <figure><img src="assets/dash_health.jpg" alt="Dashboard health tab with vibration, motor current, temperature and sound charts"><figcaption>Health: vibration, motor current, temperature and sound over time</figcaption></figure>
-      <figure><img src="assets/dash_defects.jpg" alt="Dashboard defects tab with a gallery of marked cloth photos"><figcaption>Defects: every photo with its type, position and suggested cause</figcaption></figure>
-      <figure><img src="assets/dash_shift.jpg" alt="Dashboard shift tab with production and defect totals"><figcaption>Shift: production, running time and defects by type</figcaption></figure>
-    </div>
-  </div>
-</section>
+          <!-- Hub -->
+          <rect x="470" y="30" width="370" height="420" rx="14" fill="#0a101d" stroke="url(#gb)" stroke-width="1.6"/>
+          <text x="494" y="64" fill="#e7edf8" font-family="Space Grotesk,sans-serif" font-size="21" font-weight="700">Raspberry Pi 4 · hub</text>
+          <text x="494" y="86" fill="#38d0ff">hotspot 10.42.0.1 · offline-first</text>
+          <g font-size="13">
+            <rect x="494" y="104" width="322" height="46" rx="8" fill="#121c31" stroke="#1d2a44"/>
+            <text x="512" y="132" fill="#e7edf8">Mosquitto MQTT broker</text><text x="740" y="132">:1883</text>
+            <rect x="494" y="160" width="322" height="58" rx="8" fill="#121c31" stroke="#1d2a44"/>
+            <text x="512" y="184" fill="#e7edf8">loom_hub.py  (systemd)</text>
+            <text x="512" y="204" font-size="11.5">rules · piece tracking · health baseline</text>
+            <rect x="494" y="228" width="155" height="58" rx="8" fill="#121c31" stroke="#1d2a44"/>
+            <text x="512" y="252" fill="#e7edf8">SQLite</text><text x="512" y="272" font-size="11.5">loom.db</text>
+            <rect x="661" y="228" width="155" height="58" rx="8" fill="#121c31" stroke="#ffae1a" stroke-opacity=".6"/>
+            <text x="677" y="252" fill="#e7edf8">Vision engine</text><text x="677" y="272" font-size="11.5">OpenCV</text>
+            <rect x="494" y="296" width="322" height="46" rx="8" fill="#121c31" stroke="#1d2a44"/>
+            <text x="512" y="324" fill="#e7edf8">Dashboard (HTTP)</text><text x="740" y="324">:8080</text>
+            <rect x="494" y="352" width="322" height="76" rx="8" fill="none" stroke="#1d2a44" stroke-dasharray="4 4"/>
+            <text x="512" y="378" fill="#e7edf8">Pi camera</text>
+            <text x="512" y="398" font-size="11.5">photo triggered by metres woven,</text>
+            <text x="512" y="414" font-size="11.5">not by time</text>
+          </g>
+          <path d="M738 352 V286" stroke="#ffae1a" stroke-width="1.6" class="flow" fill="none" marker-end="url(#ar2)"/>
 
-<section id="hardware">
-  <div class="wrap">
-    <h2>The prototype</h2>
-    <p class="sub">A 600 × 600 mm bench rig: a saree loop on two PVC rollers, driven by a 12 V geared motor at about 12 rpm, with the camera on a gantry above the cloth.</p>
-    <div class="split">
-      <figure><img src="assets/electronics.jpg" alt="Sensor nodes on perfboards with green light sticks, the motor and the slot sensor on the roller shaft"></figure>
-      <div>
+          <!-- clients -->
+          <path class="flow" d="M840 319 H930" stroke="#38d0ff" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+          <rect x="930" y="250" width="170" height="140" rx="12" fill="#0e1627" stroke="#2a3a5c"/>
+          <text x="950" y="282" fill="#e7edf8" font-family="Space Grotesk,sans-serif" font-size="18" font-weight="700">Supervisor</text>
+          <text x="950" y="308">▸ 7" display</text>
+          <text x="950" y="330">▸ any phone on</text>
+          <text x="950" y="348">  the shed Wi-Fi</text>
+          <text x="950" y="374" fill="#2fd47f">● live · health</text>
+
+          <rect x="930" y="60" width="170" height="150" rx="12" fill="#0e1627" stroke="#2a3a5c"/>
+          <text x="950" y="92" fill="#e7edf8" font-family="Space Grotesk,sans-serif" font-size="18" font-weight="700">Alerts</text>
+          <text x="950" y="120"><tspan fill="#2fd47f">●</tspan> normal</text>
+          <text x="950" y="144"><tspan fill="#ffb020">●</tspan> machine drift</text>
+          <text x="950" y="168"><tspan fill="#ff4d5e">●</tspan> defect /</text>
+          <text x="950" y="186">  missing piece</text>
+          <path class="flow" d="M840 190 H930" stroke="#ffae1a" stroke-width="2" fill="none" marker-end="url(#ar2)"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="topics rv">
+      <div class="panel tbl">
         <table>
-          <thead><tr><th>Part</th><th>Role</th></tr></thead>
+          <thead><tr><th>MQTT topic</th><th>Direction</th><th>Carries</th></tr></thead>
           <tbody>
-            <tr><td>ESP32 × 2</td><td>Node A on the loom, Node B at the collection point</td></tr>
-            <tr><td>FC-33 slot sensor + 20-slot disc</td><td>Roller speed and cloth length</td></tr>
-            <tr><td>IR sensors × 2</td><td>Piece leaves the loom / arrives at collection</td></tr>
-            <tr><td>ACS712 + ADS1115</td><td>Motor current</td></tr>
-            <tr><td>DS18B20</td><td>Motor temperature</td></tr>
-            <tr><td>MPU6050</td><td>Vibration</td></tr>
-            <tr><td>INMP441</td><td>Sound level</td></tr>
-            <tr><td>WS2812B light sticks + buzzers</td><td>Status at the loom and the collection point</td></tr>
-            <tr><td>Raspberry Pi 4 + camera + display</td><td>Hub, defect detection, dashboard</td></tr>
+            <tr><td><code>loom/05/state</code></td><td>A → hub</td><td>rpm, length, current, temp, vibration, sound, count · 1 Hz</td></tr>
+            <tr><td><code>loom/05/event</code></td><td>A → hub</td><td>piece left the loom</td></tr>
+            <tr><td><code>shed/collect/event</code></td><td>B → hub</td><td>piece reached collection</td></tr>
+            <tr><td><code>loom/05/defect</code></td><td>hub</td><td>defect type, metre position, photo</td></tr>
+            <tr><td><code>loom/05/cmd</code> · <code>shed/collect/cmd</code></td><td>hub → nodes</td><td>light colour, buzzer</td></tr>
           </tbody>
         </table>
-        <h3>Built with</h3>
-        <div class="chips"><span>ESP32 · Arduino</span><span>MQTT · Mosquitto</span><span>Python</span><span>OpenCV</span><span>SQLite</span><span>Raspberry Pi 4</span><span>Picamera2</span><span>HTML dashboard</span></div>
+      </div>
+      <div class="panel">
+        <div class="st"><i class="led g"></i><div><b>Green · running normally</b><span>All readings inside the loom's learned normal.</span></div></div>
+        <div class="st"><i class="led a"></i><div><b>Amber · machine warning</b><span>Vibration or motor current stays well above normal.</span></div></div>
+        <div class="st"><i class="led r"></i><div><b>Red + beep · act now</b><span>Camera found a defect, or a piece didn't reach collection in time.</span></div></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="alt">
+<!-- VISION -->
+<section id="vision">
   <div class="wrap">
-    <h2>What's next</h2>
-    <div class="road">
-      <div class="card"><h3>Trained model</h3><p>Train YOLO on labelled saree defects; the code path is ready.</p></div>
-      <div class="card"><h3>Measuring wheel</h3><p>Measure the cloth directly, independent of the drive.</p></div>
-      <div class="card"><h3>Whole-shed view</h3><p>One dashboard for every loom, with a weekly owner report.</p></div>
-      <div class="card"><h3>Field trial</h3><p>Fit the retrofit on a working power loom.</p></div>
+    <div class="sh rv">
+      <div><span class="idx">04 · Vision AI</span><h2>Defects found on moving cloth, in real time.</h2></div>
+      <p class="sub">Classical computer vision on the Raspberry Pi. No GPU, no cloud and no labelled training data needed to start. Every result below is a real frame from our rig.</p>
     </div>
-    <p class="note">Supports SDG 8 (decent work and economic growth), SDG 9 (industry, innovation and infrastructure) and SDG 12 (responsible consumption and production).</p>
+    <div class="pipe rv">
+      <div><h3>Capture</h3><p>Camera fires by metres woven, so spacing stays even at any loom speed.</p></div>
+      <div><h3>Clean</h3><p>Crop to the cloth area and smooth out sensor noise.</p></div>
+      <div><h3>Model the weave</h3><p>Estimate what fault-free fabric looks like in this frame.</p></div>
+      <div><h3>Find anomalies</h3><p>Flag regions that differ beyond a noise-robust, adaptive limit.</p></div>
+      <div><h3>Classify</h3><p>Use shape, brightness and colour to label the defect type.</p></div>
+      <div><h3>Link & alert</h3><p>Tag the metre position, attach machine data, light red.</p></div>
+    </div>
+
+    <div class="gal rv">
+      <figure class="shot w3" data-cap="Mixed faults in one frame: broken end, missing pick, thick places, hole"><img src="assets/det_mixed.jpg" alt="Saree frame with boxes labelled broken end, missing pick, thick place and hole"><figcaption><b>Multi-defect frame</b><span class="mono">5 regions · 4 classes</span></figcaption></figure>
+      <figure class="shot w3" data-cap="Stains and a hole located with confidence scores"><img src="assets/det_stain_hole.jpg" alt="Saree frame with stains and a hole boxed with confidence scores"><figcaption><b>Stains + hole</b><span class="mono">conf up to 0.99</span></figcaption></figure>
+      <figure class="shot w2" data-cap="Hole detected on the moving saree"><img src="assets/det_hole.jpg" alt="Saree frame with a hole boxed"><figcaption><b>Hole</b><span class="mono">dark · compact</span></figcaption></figure>
+      <figure class="shot w2" data-cap="Stains detected by colour difference"><img src="assets/det_stains.jpg" alt="Saree frame with stains boxed"><figcaption><b>Stains</b><span class="mono">colour shift</span></figcaption></figure>
+      <figure class="shot w2" data-cap="Thread fault running across the weave"><img src="assets/det_thread.jpg" alt="Saree frame with a thread fault boxed"><figcaption><b>Thread fault</b><span class="mono">long · thin</span></figcaption></figure>
+    </div>
+    <div class="classes rv"><span>stain</span><span>hole</span><span>broken_end</span><span>missing_pick</span><span>thick_place</span></div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+  <div class="wrap">
+    <div class="sh rv">
+      <div><span class="idx">05 · Dashboard</span><h2>One screen for the whole loom.</h2></div>
+      <p class="sub">Served by the Pi to the loom display or any phone on the shed Wi-Fi. Real screenshots from the running prototype.</p>
+    </div>
+    <div class="browser rv">
+      <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="url">http://10.42.0.1:8080</span></div>
+      <div class="tabs" role="tablist">
+        <button class="on" data-i="0" role="tab">Overview</button><button data-i="1" role="tab">Health</button><button data-i="2" role="tab">Defects</button><button data-i="3" role="tab">Shift report</button>
+      </div>
+      <div class="view">
+        <img class="on" src="assets/dash_overview.jpg" alt="Dashboard overview tab">
+        <img src="assets/dash_health.jpg" alt="Dashboard health tab" loading="lazy">
+        <img src="assets/dash_defects.jpg" alt="Dashboard defects tab" loading="lazy">
+        <img src="assets/dash_shift.jpg" alt="Dashboard shift report tab" loading="lazy">
+      </div>
+      <div class="vcap" id="vcap">Status, pieces produced vs collected, cloth woven, a defect map along the saree, and live alerts.</div>
+    </div>
+  </div>
+</section>
+
+<!-- HARDWARE -->
+<section id="hardware">
+  <div class="wrap">
+    <div class="sh rv">
+      <div><span class="idx">06 · Hardware</span><h2>Built, soldered and running.</h2></div>
+      <p class="sub">A 600 × 600 mm bench rig: a saree loop on two PVC rollers, driven by a 12 V geared motor at about 12 rpm, with the camera on a gantry above the cloth.</p>
+    </div>
+    <div class="hw rv">
+      <div class="pics">
+        <figure class="shot tall" data-cap="Sensor nodes on perfboard with light sticks, motor and slot sensor"><img src="assets/electronics.jpg" alt="ESP32 nodes on perfboards with LED sticks, the drive motor and the slot sensor"></figure>
+        <figure class="shot" data-cap="Full rig, top view"><img src="assets/rig_top.jpg" alt="Full bench rig from above" style="aspect-ratio:4/3;object-fit:cover"></figure>
+        <figure class="shot" data-cap="Node A close-up: ESP32 perfboard, slot sensor on the roller shaft, coupler"><img src="assets/node_a.jpg" alt="Node A close-up with slot sensor and shaft coupler" style="aspect-ratio:4/3;object-fit:cover"></figure>
+      </div>
+      <div class="panel tbl">
+        <table>
+          <thead><tr><th>Component</th><th>Role</th></tr></thead>
+          <tbody>
+            <tr><td><code>ESP32 × 2</code></td><td>Node A on the loom, Node B at collection</td></tr>
+            <tr><td><code>FC-33 + 20-slot disc</code></td><td>Roller speed and cloth length</td></tr>
+            <tr><td><code>IR sensor × 2</code></td><td>Piece leaves loom / reaches collection</td></tr>
+            <tr><td><code>ACS712 + ADS1115</code></td><td>Motor current, 16-bit</td></tr>
+            <tr><td><code>DS18B20</code></td><td>Motor temperature (1-Wire)</td></tr>
+            <tr><td><code>MPU6050</code></td><td>Vibration (I²C)</td></tr>
+            <tr><td><code>INMP441</code></td><td>Sound level (I²S)</td></tr>
+            <tr><td><code>WS2812B + buzzer</code></td><td>Status at both stations</td></tr>
+            <tr><td><code>Raspberry Pi 4</code></td><td>Hotspot, broker, hub, vision, dashboard</td></tr>
+            <tr><td><code>Pi camera + 7" display</code></td><td>Cloth photos, loom-side screen</td></tr>
+          </tbody>
+        </table>
+        <div class="stack" style="padding:6px 10px 10px"><span>C++ · Arduino</span><span>FreeRTOS</span><span>Python 3</span><span>Mosquitto</span><span>OpenCV</span><span>Picamera2</span><span>SQLite</span><span>systemd</span><span>HTML · JS</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUILD LOG -->
+<section id="log">
+  <div class="wrap">
+    <div class="sh rv">
+      <div><span class="idx">07 · Engineering log</span><h2>Real problems we hit and fixed.</h2></div>
+      <p class="sub">Building it end to end showed us where a real loom will push back. These fixes are in the running code.</p>
+    </div>
+    <div class="grid2 rv">
+      <div class="panel fix"><span class="tagk">Firmware · signal</span><h3>Speed read 164 rpm on a 12 rpm motor</h3><span class="k b">BEFORE</span><p>Electrical noise on the slot sensor created extra interrupt edges.</p><span class="k a">AFTER</span><p>A dedicated FreeRTOS task samples and debounces the sensor, so it now reads the true 12 rpm, matching a hand count.</p></div>
+      <div class="panel fix"><span class="tagk">Network · resilience</span><h3>Nodes stuck blinking blue</h3><span class="k b">BEFORE</span><p>When the hub's network changed, nodes lost Wi-Fi and never came back.</p><span class="k a">AFTER</span><p>The hub always runs its own hotspot, and the nodes scan, watch the link and rejoin on their own.</p></div>
+      <div class="panel fix"><span class="tagk">Vision · accuracy</span><h3>False boxes on rollers and grid lines</h3><span class="k b">BEFORE</span><p>Bright edges and the woven grid were flagged as defects.</p><span class="k a">AFTER</span><p>A robust background model, edge suppression and shape rules cut the false alarms.</p></div>
+      <div class="panel fix"><span class="tagk">Logic · design</span><h3>An IR beam can't tell a saree from a hand</h3><span class="k b">BEFORE</span><p>A worker's hand or a fold in the cloth would trigger a false count.</p><span class="k a">AFTER</span><p>A piece counts only when the metres woven since the last piece match the set length.</p></div>
+    </div>
+
+    <div class="panel rv" style="margin-top:22px;padding:30px 26px">
+      <div class="tl">
+        <div><b>Problem study</b><span>Power loom pain points</span></div>
+        <div><b>Circuit design</b><span>Pin map, BOM, power</span></div>
+        <div><b>Perfboard build</b><span>Node A + Node B soldered</span></div>
+        <div><b>Bench rig</b><span>PVC rollers, motor, gantry</span></div>
+        <div><b>Firmware + hub</b><span>ESP32 ↔ MQTT ↔ Pi</span></div>
+        <div><b>Vision + dashboard</b><span>Defects, health, shift</span></div>
+        <div><b>Integrated</b><span>End-to-end demo working</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="next">
+  <div class="wrap">
+    <div class="sh rv">
+      <div><span class="idx">08 · Roadmap</span><h2>From bench rig to the shed floor.</h2></div>
+    </div>
+    <div class="grid4 road rv">
+      <div class="panel feat"><span class="lbl">NEXT</span><h3>Trained detector</h3><p>Train a YOLO model on labelled saree defects. The code path is already in place.</p></div>
+      <div class="panel feat"><span class="lbl">NEXT</span><h3>Measuring wheel</h3><p>Measure the cloth directly, independent of the drive roller.</p></div>
+      <div class="panel feat"><span class="lbl">SCALE</span><h3>Whole-shed view</h3><p>One dashboard for every loom, with a weekly owner report.</p></div>
+      <div class="panel feat"><span class="lbl">PILOT</span><h3>Field trial</h3><p>Fit the retrofit on a working power loom in a real shed.</p></div>
+    </div>
+    <div class="sdg rv"><span><b>SDG 8</b>Decent work & growth</span><span><b>SDG 9</b>Industry & innovation</span><span><b>SDG 12</b>Responsible production</span></div>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <img src="assets/logo.jpg" alt="Blue Grid">
+    <img src="assets/logo_dark.png" alt="Blue Grid">
     <span>Smart Power Loom · Team Bluegrid · thingQbator Cohort 9</span>
-    <span style="margin-left:auto">Source code: private repository, available to the jury on request</span>
+    <span class="r">Source code: private repository, available to the jury on request</span>
   </div>
 </footer>
+
+<div class="lb" id="lb"><img alt=""><p></p></div>
+
+<script>
+// telemetry stream (sample of the real payload format)
+(function(){
+  var el=document.getElementById('term');if(!el)return;
+  var len=12.418,n=24,up=1386,t=0,lines=[];
+  var head=el.innerHTML;
+  function f(x,d){return x.toFixed(d)}
+  function r(a,b){return a+Math.random()*(b-a)}
+  function line(){
+    t++;len+=0.0385;up++;
+    var s;
+    if(t%13===0){n++;s='<span class="tp">loom/05/event</span> {<span class="k">"type"</span>:"produced",<span class="k">"n"</span>:<span class="n">'+n+'</span>,<span class="k">"len_m"</span>:<span class="n">'+f(len,3)+'</span>,<span class="k">"age_ms"</span>:<span class="n">'+Math.round(r(8,40))+'</span>}';}
+    else if(t%13===4&&t>4){s='<span class="tp">shed/collect/event</span> {<span class="k">"type"</span>:"collected",<span class="k">"n"</span>:<span class="n">'+n+'</span>}';}
+    else if(t%13===5&&t>5){s='<span class="tp">loom/05/cmd</span> {<span class="k">"light"</span>:"green"}';}
+    else{s='<span class="tp">loom/05/state</span> {<span class="k">"rpm"</span>:<span class="n">'+f(r(11.6,12.4),1)+'</span>,<span class="k">"len_m"</span>:<span class="n">'+f(len,3)+'</span>,<span class="k">"vib"</span>:<span class="n">'+f(r(.011,.019),4)+'</span>,<span class="k">"snd"</span>:<span class="n">'+f(r(-52,-47),1)+'</span>,<span class="k">"i_a"</span>:<span class="n">'+f(r(.41,.47),2)+'</span>,<span class="k">"t_c"</span>:<span class="n">'+f(r(31.2,31.6),1)+'</span>,<span class="k">"n_prod"</span>:<span class="n">'+n+'</span>,<span class="k">"rssi"</span>:<span class="n">'+Math.round(r(-58,-51))+'</span>,<span class="k">"up_s"</span>:<span class="n">'+up+'</span>}';}
+    lines.push(s);if(lines.length>6)lines.shift();
+    el.innerHTML=head+lines.join('\n');
+  }
+  for(var i=0;i<4;i++)line();
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(line,1000);
+})();
+
+// dashboard tabs
+(function(){
+  var caps=["Status, pieces produced vs collected, cloth woven, a defect map along the saree, and live alerts.",
+    "Vibration, motor current, temperature and sound over time, against each loom's learned normal.",
+    "Every defect photo with its type, metre position and suggested cause.",
+    "Shift totals: production, running time and defects by type."];
+  var bs=document.querySelectorAll('.tabs button'),im=document.querySelectorAll('.view img'),c=document.getElementById('vcap');
+  bs.forEach(function(b){b.onclick=function(){var i=+b.dataset.i;bs.forEach(function(x,j){x.classList.toggle('on',j===i)});im.forEach(function(x,j){x.classList.toggle('on',j===i)});c.textContent=caps[i];}});
+})();
+
+// lightbox
+(function(){
+  var lb=document.getElementById('lb'),li=lb.querySelector('img'),lp=lb.querySelector('p');
+  document.querySelectorAll('.shot').forEach(function(f){f.onclick=function(){var i=f.querySelector('img');li.src=i.src;li.alt=i.alt;lp.textContent=f.dataset.cap||'';lb.classList.add('on')}});
+  lb.onclick=function(){lb.classList.remove('on')};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});
+})();
+
+// reveal + active nav
+(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(x){io.observe(x)});
+  var links=document.querySelectorAll('#nav a');
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('section[id]').forEach(function(s){so.observe(s)});
+})();
+</script>
 </body>
 </html>
