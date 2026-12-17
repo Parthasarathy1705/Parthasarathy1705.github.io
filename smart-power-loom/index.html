@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Power Loom · Team Bluegrid</title>
+<meta name="description" content="A low-cost retrofit that makes an ordinary power loom self-monitoring: live machine data, length-verified piece counting, predictive maintenance and camera-based fabric defect detection.">
+<style>
+:root{--ink:#0e1726;--muted:#56607a;--line:#e3e7ef;--bg:#f6f7fa;--card:#fff;--blue:#0b63e5;--navy:#0a2a7a;--sky:#6cb8f5;--green:#17915a;--amber:#c47a06;--red:#c62f2f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--blue)}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header.top{position:sticky;top:0;z-index:10;background:rgba(246,247,250,.92);backdrop-filter:saturate(1.4) blur(6px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:18px;height:64px}
+header.top img{height:40px;width:auto;mix-blend-mode:multiply}
+header.top nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto}
+header.top nav a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:600;padding:7px 11px;border-radius:8px;white-space:nowrap}
+header.top nav a:hover{background:#e8effc;color:var(--blue)}
+.hero{padding:64px 0 40px}
+.hero .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:42px;align-items:center}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+h1{font-size:46px;line-height:1.1;margin:10px 0 16px;letter-spacing:-.01em}
+.lead{font-size:19px;color:var(--muted);margin:0 0 26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none;font-size:16px}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.primary:hover{background:var(--navy)}
+.btn.ghost{border:1.5px solid var(--line);color:var(--ink);background:#fff}
+.hero figure{margin:0;border-radius:16px;overflow:hidden;box-shadow:0 20px 50px -24px rgba(10,42,122,.45)}
+.lights{display:flex;gap:16px;margin-top:22px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.lights span{display:inline-flex;align-items:center;gap:7px}
+.dot{width:12px;height:12px;border-radius:50%}
+section{padding:58px 0;border-top:1px solid var(--line)}
+section.alt{background:#fff}
+h2{font-size:32px;line-height:1.2;margin:0 0 10px;letter-spacing:-.01em}
+.sub{color:var(--muted);max-width:720px;margin:0 0 30px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.stat b{display:block;font-size:30px;color:var(--navy);line-height:1.15}
+.stat span{color:var(--muted);font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.card .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.flow .card{position:relative;padding-top:46px}
+.flow .card::before{counter-increment:s;content:counter(s);position:absolute;top:16px;left:22px;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gallery figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gallery figcaption{font-size:14px;color:var(--muted);padding:9px 12px}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.shots figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#0f1418}
+.shots figcaption{background:#fff;font-size:14.5px;color:var(--muted);padding:10px 14px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.split figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:15.5px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f0f4fb;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+ol.steps{padding-left:22px;margin:0}
+ol.steps li{margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:14.5px;font-weight:600}
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+footer .wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+footer img{height:28px;mix-blend-mode:multiply}
+@media (max-width:900px){
+  .hero .grid,.split{grid-template-columns:1fr}
+  h1{font-size:36px}
+  .stats,.flow,.road{grid-template-columns:repeat(2,1fr)}
+  .cards,.gallery{grid-template-columns:repeat(2,1fr)}
+  .shots{grid-template-columns:1fr}
+  header.top nav{display:none}
+}
+@media (max-width:560px){
+  .stats,.flow,.road,.cards,.gallery{grid-template-columns:1fr}
+  h2{font-size:26px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <img src="assets/logo.jpg" alt="Blue Grid">
+    <nav>
+      <a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#how">How it works</a><a href="#defects">Defect detection</a><a href="#dashboard">Dashboard</a><a href="#hardware">Hardware</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap grid">
+    <div>
+      <div class="eyebrow">Team Bluegrid · thingQbator Cohort 9</div>
+      <h1>Smart Power Loom</h1>
+      <p class="lead">A low-cost retrofit that turns an ordinary power loom into a self-monitoring machine. It counts every saree by verified length, tracks it to the collection point, warns before a breakdown and catches fabric defects with a camera, all on the shed's own Wi-Fi.</p>
+      <div class="btns">
+        <a class="btn primary" href="#how">See how it works</a>
+        <a class="btn ghost" href="#defects">See the results</a>
+      </div>
+      <div class="lights">
+        <span><i class="dot" style="background:var(--green)"></i>Normal</span>
+        <span><i class="dot" style="background:var(--amber)"></i>Machine warning</span>
+        <span><i class="dot" style="background:var(--red)"></i>Defect or missing piece</span>
+      </div>
+    </div>
+    <figure><img src="assets/rig_top.jpg" alt="Top view of the bench prototype: saree loop on two rollers, Raspberry Pi hub with camera, two sensor nodes with green status lights"></figure>
+  </div>
+</div>
+
+<section id="problem" class="alt">
+  <div class="wrap">
+    <h2>The problem</h2>
+    <p class="sub">India's power loom sector is huge, but most looms run with no monitoring at all. Owners learn about breakdowns, bad cloth and missing pieces only after the loss.</p>
+    <div class="stats">
+      <div class="stat"><b>24.86 lakh</b><span>power looms in India</span></div>
+      <div class="stat"><b>3.85 lakh</b><span>power loom units</span></div>
+      <div class="stat"><b>44 lakh</b><span>workers depend on them</span></div>
+      <div class="stat"><b>US$ 8.86 bn</b><span>textile exports, FY25</span></div>
+    </div>
+    <div class="cards" style="margin-top:16px">
+      <div class="card"><span class="tag">Breakdowns</span><h3>Found too late</h3><p>Worn parts and overloaded motors fail without warning, stopping production for hours.</p></div>
+      <div class="card"><span class="tag">Quality</span><h3>Defects slip through</h3><p>Stains, holes and broken threads are found by eye, often after the saree has left the loom.</p></div>
+      <div class="card"><span class="tag">Tracking</span><h3>Pieces go missing</h3><p>No record links what the loom produced to what reached the collection point.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="solution">
+  <div class="wrap">
+    <h2>What Smart Power Loom does</h2>
+    <p class="sub">Two small sensor nodes and a Raspberry Pi hub fit onto an existing loom. No internet connection is needed.</p>
+    <div class="cards">
+      <div class="card"><span class="tag">Live</span><h3>Machine data every second</h3><p>Speed, metres woven, motor current, motor temperature, vibration and sound.</p></div>
+      <div class="card"><span class="tag">Count</span><h3>Length-verified pieces</h3><p>A piece counts only if the cloth woven since the last one matches the set length, so false triggers are rejected.</p></div>
+      <div class="card"><span class="tag">Track</span><h3>Loom to collection point</h3><p>Every piece must reach the collection table in time, or the lights turn red and the buzzers sound.</p></div>
+      <div class="card"><span class="tag">Predict</span><h3>Warning before breakdown</h3><p>Learns each loom's normal vibration and current, and turns amber when they drift.</p></div>
+      <div class="card"><span class="tag">Inspect</span><h3>Camera defect detection</h3><p>Photographs the cloth every 16 cm and finds stains, holes, broken ends, missing picks and thick places.</p></div>
+      <div class="card"><span class="tag">Explain</span><h3>Defect linked to its cause</h3><p>Looks at the machine data at the moment the faulty cloth was woven and suggests why it happened.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="alt">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">Sensors on the loom, a checkpoint at the collection table, and a hub that ties it all together over MQTT.</p>
+    <div class="flow">
+      <div class="card"><h3>Sense</h3><p>Node A on the loom (ESP32) reads a slot sensor for speed and length, an IR sensor at the exit, current, temperature, vibration and sound.</p></div>
+      <div class="card"><h3>Connect</h3><p>Both nodes join the Pi's own Wi-Fi and send small MQTT messages every second. Node B sees each piece arrive at the collection table.</p></div>
+      <div class="card"><h3>Decide</h3><p>The Pi stores everything in SQLite, checks the rules, and sends light and buzzer commands back to the nodes.</p></div>
+      <div class="card"><h3>Show</h3><p>A dashboard on the display, or on any phone on the shed Wi-Fi, shows live data, health, defects and the shift report.</p></div>
+    </div>
+    <div style="margin-top:28px">
+      <table>
+        <thead><tr><th>Status light</th><th>Meaning</th><th>Triggered by</th></tr></thead>
+        <tbody>
+          <tr><td><i class="dot" style="background:var(--green);display:inline-block"></i> Green</td><td>Running normally</td><td>All readings within the loom's learned normal</td></tr>
+          <tr><td><i class="dot" style="background:var(--amber);display:inline-block"></i> Amber</td><td>Machine warning</td><td>Vibration or motor current stays well above the loom's learned normal</td></tr>
+          <tr><td><i class="dot" style="background:var(--red);display:inline-block"></i> Red + beep</td><td>Act now</td><td>Fabric defect found by the camera, or a piece did not reach the collection point in time</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="defects">
+  <div class="wrap">
+    <h2>Fabric defect detection</h2>
+    <p class="sub">Real photos from our bench rig. The camera checks the moving saree and boxes anything that breaks the normal weave. It runs in real time on the Raspberry Pi and needs no training data to start.</p>
+    <div class="gallery">
+      <figure><img src="assets/det_hole.jpg" alt="Camera photo of the saree with a dark patch boxed as a hole"><figcaption>Hole found in the saree</figcaption></figure>
+      <figure><img src="assets/det_stains.jpg" alt="Camera photo of the saree with round marks boxed as stains"><figcaption>Stains found and located</figcaption></figure>
+      <figure><img src="assets/det_thread.jpg" alt="Camera photo of the saree with a dark thread across it boxed as a missing pick"><figcaption>Thread fault across the weave</figcaption></figure>
+    </div>
+    <div class="cards" style="margin-top:22px">
+      <div class="card"><span class="tag">Find</span><h3>Spots the fault</h3><p>Stains, holes, broken ends, missing picks and thick places, while the cloth keeps moving.</p></div>
+      <div class="card"><span class="tag">Locate</span><h3>Knows where it is</h3><p>Every defect is saved with its exact metre position on the saree and a photo.</p></div>
+      <div class="card"><span class="tag">Explain</span><h3>Suggests the cause</h3><p>Checks what the loom was doing when that cloth was woven, for example a worn picker or belt slip.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="dashboard" class="alt">
+  <div class="wrap">
+    <h2>The dashboard</h2>
+    <p class="sub">Served by the Pi and opened on the shed display or any phone on the loom Wi-Fi.</p>
+    <div class="shots">
+      <figure><img src="assets/dash_overview.jpg" alt="Dashboard overview with status, counts, cloth woven and a strip of defect positions"><figcaption>Overview: status, pieces, cloth woven, defects by position, alerts</figcaption></figure>
+      <figure><img src="assets/dash_health.jpg" alt="Dashboard health tab with vibration, motor current, temperature and sound charts"><figcaption>Health: vibration, motor current, temperature and sound over time</figcaption></figure>
+      <figure><img src="assets/dash_defects.jpg" alt="Dashboard defects tab with a gallery of marked cloth photos"><figcaption>Defects: every photo with its type, position and suggested cause</figcaption></figure>
+      <figure><img src="assets/dash_shift.jpg" alt="Dashboard shift tab with production and defect totals"><figcaption>Shift: production, running time and defects by type</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="hardware">
+  <div class="wrap">
+    <h2>The prototype</h2>
+    <p class="sub">A 600 × 600 mm bench rig: a saree loop on two PVC rollers, driven by a 12 V geared motor at about 12 rpm, with the camera on a gantry above the cloth.</p>
+    <div class="split">
+      <figure><img src="assets/electronics.jpg" alt="Sensor nodes on perfboards with green light sticks, the motor and the slot sensor on the roller shaft"></figure>
+      <div>
+        <table>
+          <thead><tr><th>Part</th><th>Role</th></tr></thead>
+          <tbody>
+            <tr><td>ESP32 × 2</td><td>Node A on the loom, Node B at the collection point</td></tr>
+            <tr><td>FC-33 slot sensor + 20-slot disc</td><td>Roller speed and cloth length</td></tr>
+            <tr><td>IR sensors × 2</td><td>Piece leaves the loom / arrives at collection</td></tr>
+            <tr><td>ACS712 + ADS1115</td><td>Motor current</td></tr>
+            <tr><td>DS18B20</td><td>Motor temperature</td></tr>
+            <tr><td>MPU6050</td><td>Vibration</td></tr>
+            <tr><td>INMP441</td><td>Sound level</td></tr>
+            <tr><td>WS2812B light sticks + buzzers</td><td>Status at the loom and the collection point</td></tr>
+            <tr><td>Raspberry Pi 4 + camera + display</td><td>Hub, defect detection, dashboard</td></tr>
+          </tbody>
+        </table>
+        <h3>Built with</h3>
+        <div class="chips"><span>ESP32 · Arduino</span><span>MQTT · Mosquitto</span><span>Python</span><span>OpenCV</span><span>SQLite</span><span>Raspberry Pi 4</span><span>Picamera2</span><span>HTML dashboard</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>What's next</h2>
+    <div class="road">
+      <div class="card"><h3>Trained model</h3><p>Train YOLO on labelled saree defects; the code path is ready.</p></div>
+      <div class="card"><h3>Measuring wheel</h3><p>Measure the cloth directly, independent of the drive.</p></div>
+      <div class="card"><h3>Whole-shed view</h3><p>One dashboard for every loom, with a weekly owner report.</p></div>
+      <div class="card"><h3>Field trial</h3><p>Fit the retrofit on a working power loom.</p></div>
+    </div>
+    <p class="note">Supports SDG 8 (decent work and economic growth), SDG 9 (industry, innovation and infrastructure) and SDG 12 (responsible consumption and production).</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo.jpg" alt="Blue Grid">
+    <span>Smart Power Loom · Team Bluegrid · thingQbator Cohort 9</span>
+    <span style="margin-left:auto">Source code: private repository, available to the jury on request</span>
+  </div>
+</footer>
+</body>
+</html>
