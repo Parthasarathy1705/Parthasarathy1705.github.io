@@ -209,6 +209,32 @@ footer .wrap{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
 footer img{height:24px;width:auto}
 footer .r{margin-left:auto;font-family:var(--m);font-size:12.5px}
 
+
+/* business */
+.bk{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg2)}
+.bk div{padding:22px 20px;border-right:1px solid var(--line)}.bk div:last-child{border-right:0}
+.bk b{display:block;font:700 32px/1.1 var(--h);color:var(--saf)}
+.bk span{font-size:14px;color:var(--mu)}
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.price .panel{position:relative}
+.price .hot{border-color:rgba(255,174,26,.55);box-shadow:0 20px 50px -30px var(--saf)}
+.price .unit{font:600 11.5px var(--m);color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+.price .amt{font:700 38px/1.1 var(--h);margin:8px 0 2px}
+.price .care{font:600 13px var(--m);color:var(--cyan)}
+.price ul{margin:14px 0 0;padding-left:18px;color:var(--mu);font-size:14.5px}
+.price .badge{position:absolute;top:18px;right:18px;font:600 11px var(--m);color:#1a1000;background:var(--saf);padding:3px 8px;border-radius:5px}
+.bars{display:flex;align-items:flex-end;gap:18px;height:200px;padding:10px 6px 0;border-bottom:1px solid var(--line2)}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
+.bars i{display:block;background:var(--blue);border-radius:4px 4px 0 0}
+.bars i.cp{background:var(--saf);border-radius:4px 4px 0 0}
+.bars i.cp+i{border-radius:0}
+.bars em{position:absolute;top:-4px;left:0;right:0;text-align:center;font:600 12px var(--m);color:var(--tx);font-style:normal}
+.bl{display:flex;gap:18px;padding:8px 6px 0}.bl span{flex:1;text-align:center;font:500 12px var(--m);color:var(--mu)}
+.leg{display:flex;gap:16px;font:500 12px var(--m);color:var(--mu);margin-bottom:8px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.note{font-size:13.5px;color:var(--dim);margin-top:16px}
+@media (max-width:1000px){.bk{grid-template-columns:1fr 1fr}.bk div:nth-child(2){border-right:0}.bk div:nth-child(-n+2){border-bottom:1px solid var(--line)}.price{grid-template-columns:1fr}}
+
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:100;background:rgba(3,5,10,.92);display:none;align-items:center;justify-content:center;padding:30px;cursor:zoom-out}
 .lb.on{display:flex}
@@ -244,7 +270,7 @@ footer .r{margin-left:auto;font-family:var(--m);font-size:12.5px}
   <div class="wrap">
     <img class="logo" src="assets/logo_dark.png" alt="Blue Grid">
     <nav id="nav">
-      <a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#architecture">Architecture</a><a href="#vision">Vision AI</a><a href="#dashboard">Dashboard</a><a href="#hardware">Hardware</a><a href="#log">Build log</a>
+      <a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#architecture">Architecture</a><a href="#vision">Vision AI</a><a href="#dashboard">Dashboard</a><a href="#hardware">Hardware</a><a href="#log">Build log</a><a href="#business">Business</a>
     </nav>
     <span class="live"><i></i>PROTOTYPE WORKING</span>
   </div>
@@ -262,6 +288,7 @@ footer .r{margin-left:auto;font-family:var(--m);font-size:12.5px}
         <div class="btns">
           <a class="btn p" href="#architecture">Explore the system →</a>
           <a class="btn s" href="#vision">See defect detection</a>
+          <a class="btn s" href="#business">Revenue model</a>
         </div>
         <div class="tags"><span>ESP32 × 2</span><span>Raspberry Pi 4</span><span>MQTT</span><span>OpenCV</span><span>SQLite</span><span>7 sensor channels</span></div>
       </div>
@@ -556,11 +583,66 @@ footer .r{margin-left:auto;font-family:var(--m);font-size:12.5px}
   </div>
 </section>
 
+<!-- BUSINESS -->
+<section id="business">
+  <div class="wrap">
+    <div class="sh rv">
+      <div><span class="idx">08 · Business model</span><h2>We sell minutes and sarees back to the owner.</h2></div>
+      <p class="sub">Owners pay once for the retrofit and monthly for a Care Plan. Prices are set from a saree loom's real margin, so the kit pays back in under 12 months.</p>
+    </div>
+    <div class="bk rv">
+      <div><b>₹490</b><span>owner profit per saree loom per day, the money we protect</span></div>
+      <div><b>+4.6%</b><span>more sarees from the same loom, weaver and shift</span></div>
+      <div><b>10.5–11.4 mo</b><span>customer payback</span></div>
+      <div><b>Sep 2029</b><span>our monthly break-even (base case)</span></div>
+    </div>
+
+    <div class="price rv">
+      <div class="panel"><span class="unit">Per shed · once</span><h3>Shed set-up</h3><div class="amt">₹24,000</div><span class="care">Care Plan: —</span><ul><li>Edge gateway, Wi-Fi, calibration, stack lights</li><li>Serves 12–16 looms</li></ul></div>
+      <div class="panel"><span class="unit">Per loom · once</span><h3>Essentials</h3><div class="amt">₹4,000</div><span class="care">+ ₹150 / loom / month</span><ul><li>Stop detection and saree counter</li><li>Vibration, current, temperature</li><li>Saves ₹721 / month · payback 10.5 mo</li></ul></div>
+      <div class="panel hot"><span class="badge">VISION</span><span class="unit">Per loom · once</span><h3>Vision</h3><div class="amt">₹8,500</div><span class="care">+ ₹275 / loom / month</span><ul><li>Everything in Essentials</li><li>AI defect camera and lighting</li><li>Saves ₹1,194 / month · payback 11.4 mo</li></ul></div>
+    </div>
+
+    <div class="grid2 rv" style="margin-top:16px">
+      <div class="panel">
+        <span class="unit mono" style="font-size:11.5px;color:var(--dim);letter-spacing:.06em">UNIT ECONOMICS · ONE 12-LOOM SHED</span>
+        <table style="margin-top:10px">
+          <tbody>
+            <tr><td>One-time sale (6 looms on Vision)</td><td><code>₹99,000</code></td></tr>
+            <tr><td>Cost to win the shed (CAC)</td><td><code>₹22,000</code></td></tr>
+            <tr><td>One-time gross profit</td><td><code>₹26,260</code> · covers CAC on day one</td></tr>
+            <tr><td>Care Plan gross profit / year</td><td><code>₹23,400</code> · 76% margin</td></tr>
+            <tr><td>LTV (5 yrs, 85% renewal)</td><td><code>₹86,782</code> · LTV/CAC <b>3.9×</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <span class="unit mono" style="font-size:11.5px;color:var(--dim);letter-spacing:.06em">FOUR-YEAR PLAN · REVENUE, ₹ LAKH</span>
+        <div class="leg" style="margin-top:10px"><span><i style="background:var(--blue)"></i>One-time sales</span><span><i style="background:var(--saf)"></i>Care Plan</span></div>
+        <div class="bars"><div><em style="top:-22.0px;position:static;margin-bottom:4px">₹16.9L</em><i class="cp" style="height:1.0px"></i><i style="height:7.7px"></i></div><div><em style="top:-22.0px;position:static;margin-bottom:4px">₹71.3L</em><i class="cp" style="height:6.6px"></i><i style="height:30.1px"></i></div><div><em style="top:-22.0px;position:static;margin-bottom:4px">₹191.4L</em><i class="cp" style="height:22.2px"></i><i style="height:76.3px"></i></div><div><em style="top:-22.0px;position:static;margin-bottom:4px">₹315.3L</em><i class="cp" style="height:49.9px"></i><i style="height:112.6px"></i></div></div>
+        <div class="bl"><span>Y1 · FY27-28</span><span>Y2 · FY28-29</span><span>Y3 · FY29-30</span><span>Y4 · FY30-31</span></div>
+        <p class="note" style="margin-top:12px">EBITDA turns positive in Year 3. Care Plan grows from 11% to 31% of revenue.</p>
+      </div>
+    </div>
+
+    <div class="grid3 rv" style="margin-top:16px">
+      <div class="panel feat"><span class="lbl">BEACHHEAD</span><h3>Salem–Elampillai</h3><p>Over 20,000 jacquard saree looms in small own-account firms that keep their margin.</p></div>
+      <div class="panel feat"><span class="lbl">MARKET</span><h3>₹41 Cr + ₹12.8 Cr/yr</h3><p>Serviceable: about 50,000 saree looms in the Salem–Erode belt. The 3-year plan needs about 5%.</p></div>
+      <div class="panel feat"><span class="lbl">CHANNEL</span><h3>Weavers' associations</h3><p>Associations introduce members for a 5% commission, and local fitter partners handle AMC visits.</p></div>
+    </div>
+
+    <div class="btns rv" style="margin-top:24px;align-items:center">
+      <a class="btn p" href="assets/Smart_Power_Loom_Revenue_Model.pdf" target="_blank" rel="noopener">Download full revenue model (PDF, 24 slides) ↓</a>
+      <span class="note" style="margin:0">Figures are Blue Grid estimates built on published cluster data; a field study in Jan 2027 will verify them.</span>
+    </div>
+  </div>
+</section>
+
 <!-- ROADMAP -->
 <section id="next">
   <div class="wrap">
     <div class="sh rv">
-      <div><span class="idx">08 · Roadmap</span><h2>From bench rig to the shed floor.</h2></div>
+      <div><span class="idx">09 · Roadmap</span><h2>From bench rig to the shed floor.</h2></div>
     </div>
     <div class="grid4 road rv">
       <div class="panel feat"><span class="lbl">NEXT</span><h3>Trained detector</h3><p>Train a YOLO model on labelled saree defects. The code path is already in place.</p></div>
